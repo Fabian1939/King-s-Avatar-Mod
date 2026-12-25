@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+*.launch
+
+# Dev-запуск Minecraft
+run/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Локальные артефакты сборки (JDK для проверки)
+.jdk21/
+
+# Вложения и логи проверок
+uploads/
+*.log
