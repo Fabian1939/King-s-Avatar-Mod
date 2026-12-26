@@ -18,9 +18,9 @@ public final class ModItems {
             new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.HELMET,
                     new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(25))));
 
+    // Плащ «Endless Sorrows» — аксессуар Trinkets для слота cape.
     public static final Item ENDLESS_SORROWS = register("endless_sorrows",
-            new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.CHESTPLATE,
-                    new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(25))));
+            new EndlessSorrowsItem(new Item.Properties().stacksTo(1)));
 
     public static final Item SOULFUL_SHORT_BOOTS = register("soulful_short_boots",
             new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.BOOTS,

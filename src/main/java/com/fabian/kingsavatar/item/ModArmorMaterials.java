@@ -29,7 +29,6 @@ public final class ModArmorMaterials {
             new ArmorMaterial(
                     Map.of(
                             ArmorItem.Type.HELMET, 3,
-                            ArmorItem.Type.CHESTPLATE, 8,
                             ArmorItem.Type.BOOTS, 3),
                     15,
                     SoundEvents.ARMOR_EQUIP_IRON,

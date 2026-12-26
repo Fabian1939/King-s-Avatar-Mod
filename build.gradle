@@ -2,7 +2,25 @@ plugins {
     id 'fabric-loom' version "${loom_version}"
 }
 
+// Локальное зеркало Trinkets (создаётся вручную, в git не коммитится).
+// Нужен только в окружениях без доступа к repo.sleeping.town.
+def trinketsMirror = file("${rootProject.projectDir}/libs/maven")
+
 repositories {
+    if (trinketsMirror.exists()) {
+        maven {
+            name = "Local Trinkets mirror"
+            url = trinketsMirror
+        }
+    }
+    maven {
+        name = "Sleeping Town"
+        url = "https://repo.sleeping.town/"
+    }
+    maven {
+        name = "Ladysnake Libs"
+        url = "https://maven.ladysnake.org/releases"
+    }
     // Loom добавляет maven в Minecraft и Fabric.
     // Сюда добавляйте репозитории только для сторонних модов-зависимостей.
 }
@@ -20,6 +38,7 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation "dev.emi:trinkets:${project.trinkets_version}"
 }
 
 processResources {
