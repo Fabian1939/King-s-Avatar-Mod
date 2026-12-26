@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XMX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kingsavatar:hood_of_sins"
+  }
+}

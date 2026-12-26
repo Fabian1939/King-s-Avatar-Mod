@@ -13,20 +13,16 @@ public final class ModItems {
     public static final Item ACCOUNT_CARD = register("account_card",
             new Item(new Item.Properties().stacksTo(16)));
 
-    // Серебряная броня «Windward Formation»
-    public static final Item WINDWARD_FORMATION_HELMET = register("windward_formation_helmet",
+    // Серебряное снаряжение Windward Formation (названия по Fandom Wiki).
+    public static final Item HOOD_OF_SINS = register("hood_of_sins",
             new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.HELMET,
                     new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(25))));
 
-    public static final Item WINDWARD_FORMATION_CHESTPLATE = register("windward_formation_chestplate",
+    public static final Item ENDLESS_SORROWS = register("endless_sorrows",
             new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.CHESTPLATE,
                     new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(25))));
 
-    public static final Item WINDWARD_FORMATION_LEGGINGS = register("windward_formation_leggings",
-            new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.LEGGINGS,
-                    new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(25))));
-
-    public static final Item WINDWARD_FORMATION_BOOTS = register("windward_formation_boots",
+    public static final Item SOULFUL_SHORT_BOOTS = register("soulful_short_boots",
             new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.BOOTS,
                     new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(25))));
 

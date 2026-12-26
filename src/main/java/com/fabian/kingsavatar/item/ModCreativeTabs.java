@@ -30,10 +30,9 @@ public final class ModCreativeTabs {
         ItemGroupEvents.modifyEntriesEvent(MAIN_TAB_KEY)
                 .register(entries -> {
                     entries.accept(ModItems.ACCOUNT_CARD);
-                    entries.accept(ModItems.WINDWARD_FORMATION_HELMET);
-                    entries.accept(ModItems.WINDWARD_FORMATION_CHESTPLATE);
-                    entries.accept(ModItems.WINDWARD_FORMATION_LEGGINGS);
-                    entries.accept(ModItems.WINDWARD_FORMATION_BOOTS);
+                    entries.accept(ModItems.HOOD_OF_SINS);
+                    entries.accept(ModItems.ENDLESS_SORROWS);
+                    entries.accept(ModItems.SOULFUL_SHORT_BOOTS);
                 });
     }
 
