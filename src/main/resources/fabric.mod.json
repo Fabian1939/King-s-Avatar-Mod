@@ -4,7 +4,9 @@
   "version": "${version}",
   "name": "King's Avatar Mod",
   "description": "Items and abilities from The King's Avatar (Quanzhi Gaoshou).",
-  "authors": ["Fabian1999"],
+  "authors": [
+    "Fabian1999"
+  ],
   "contact": {
     "homepage": "https://github.com/Fabian1999/King-s-Avatar-Mod",
     "sources": "https://github.com/Fabian1999/King-s-Avatar-Mod",
@@ -13,9 +15,16 @@
   "license": "none",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.fabian.kingsavatar.KingsAvatarMod"]
+    "main": [
+      "com.fabian.kingsavatar.KingsAvatarMod"
+    ],
+    "client": [
+      "com.fabian.kingsavatar.KingsAvatarClient"
+    ]
   },
-  "mixins": ["kingsavatar.mixins.json"],
+  "mixins": [
+    "kingsavatar.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.16",
     "minecraft": "~1.21.1",

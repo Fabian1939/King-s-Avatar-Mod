@@ -33,6 +33,12 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.HOOD_OF_SINS);
                     entries.accept(ModItems.ENDLESS_SORROWS);
                     entries.accept(ModItems.SOULFUL_SHORT_BOOTS);
+                    entries.accept(ModItems.GHOST_SPIRIT_ARMOR);
+                    entries.accept(ModItems.FOLDING_CLOUD_BOOTS);
+                    entries.accept(ModItems.CONTINUOUS_THUNDER);
+                    entries.accept(ModItems.DUST_DAWN);
+                    entries.accept(ModItems.SHATTERED_DIVINITY);
+                    entries.accept(ModItems.HURRICANE_RING);
                 });
     }
 

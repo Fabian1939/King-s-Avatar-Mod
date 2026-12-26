@@ -4,12 +4,12 @@ import com.fabian.kingsavatar.KingsAvatarMod;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 
 public final class ModItems {
     // Карта аккаунта Glory — первый тестовый предмет.
-    // Новые предметы добавляйте по образцу этой строки.
     public static final Item ACCOUNT_CARD = register("account_card",
             new Item(new Item.Properties().stacksTo(16)));
 
@@ -25,6 +25,43 @@ public final class ModItems {
     public static final Item SOULFUL_SHORT_BOOTS = register("soulful_short_boots",
             new ArmorItem(ModArmorMaterials.WINDWARD_FORMATION, ArmorItem.Type.BOOTS,
                     new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(25))));
+
+    // Сет Lord Grim (названия по Fandom Wiki).
+    public static final Item GHOST_SPIRIT_ARMOR = register("ghost_spirit_armor",
+            new ArmorItem(ModArmorMaterials.LORD_GRIM, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(25))));
+
+    public static final Item FOLDING_CLOUD_BOOTS = register("folding_cloud_boots",
+            new ArmorItem(ModArmorMaterials.LORD_GRIM, ArmorItem.Type.BOOTS,
+                    new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(25))));
+
+    // «Continuous Thunder» — аксессуар для слота legs/belt.
+    public static final Item CONTINUOUS_THUNDER = register("continuous_thunder",
+            new LordGrimTrinketItem(new Item.Properties().stacksTo(1),
+                    LordGrimTrinketItem.attribute(Attributes.ARMOR, "continuous_thunder_armor", 4.0)
+                            .andThen(LordGrimTrinketItem.attribute(Attributes.ARMOR_TOUGHNESS,
+                                    "continuous_thunder_toughness", 1.0))));
+
+    // «Dust Dawn» — аксессуар для слота chest/cape.
+    public static final Item DUST_DAWN = register("dust_dawn",
+            new LordGrimTrinketItem(new Item.Properties().stacksTo(1),
+                    LordGrimTrinketItem.attribute(Attributes.ARMOR, "dust_dawn_armor", 6.0)
+                            .andThen(LordGrimTrinketItem.attribute(Attributes.ARMOR_TOUGHNESS,
+                                    "dust_dawn_toughness", 1.0))));
+
+    // «Shattered Divinity» — аксессуар для слота chest/necklace.
+    public static final Item SHATTERED_DIVINITY = register("shattered_divinity",
+            new LordGrimTrinketItem(new Item.Properties().stacksTo(1),
+                    LordGrimTrinketItem.attribute(Attributes.ARMOR, "shattered_divinity_armor", 3.0)
+                            .andThen(LordGrimTrinketItem.attribute(Attributes.MAX_HEALTH,
+                                    "shattered_divinity_health", 4.0))));
+
+    // «Hurricane Ring» — аксессуар для слота offhand/ring.
+    public static final Item HURRICANE_RING = register("hurricane_ring",
+            new LordGrimTrinketItem(new Item.Properties().stacksTo(1),
+                    LordGrimTrinketItem.attribute(Attributes.MOVEMENT_SPEED, "hurricane_ring_speed", 0.05)
+                            .andThen(LordGrimTrinketItem.attribute(Attributes.ATTACK_SPEED,
+                                    "hurricane_ring_attack_speed", 0.05))));
 
     private static Item register(String name, Item item) {
         return Registry.register(BuiltInRegistries.ITEM,

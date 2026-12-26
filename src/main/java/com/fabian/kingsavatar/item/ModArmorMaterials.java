@@ -38,6 +38,26 @@ public final class ModArmorMaterials {
                     2.0F,
                     0.05F));
 
+    public static final ResourceKey<ArmorMaterial> LORD_GRIM_KEY = ResourceKey.create(
+            Registries.ARMOR_MATERIAL,
+            ResourceLocation.fromNamespaceAndPath(KingsAvatarMod.MOD_ID, "lord_grim"));
+
+    // Сет Lord Grim: та же серебряная ступень, тёмно-стальной оттенок текстур.
+    public static final Holder<ArmorMaterial> LORD_GRIM = Registry.registerForHolder(
+            BuiltInRegistries.ARMOR_MATERIAL,
+            LORD_GRIM_KEY,
+            new ArmorMaterial(
+                    Map.of(
+                            ArmorItem.Type.CHESTPLATE, 8,
+                            ArmorItem.Type.BOOTS, 3),
+                    15,
+                    SoundEvents.ARMOR_EQUIP_IRON,
+                    () -> Ingredient.of(Items.IRON_INGOT),
+                    List.of(new ArmorMaterial.Layer(
+                            ResourceLocation.fromNamespaceAndPath(KingsAvatarMod.MOD_ID, "lord_grim"))),
+                    2.0F,
+                    0.05F));
+
     private ModArmorMaterials() {}
 
     public static void init() {
