@@ -28,7 +28,13 @@ public final class ModCreativeTabs {
     public static void init() {
         // Здесь добавляйте все будущие предметы мода.
         ItemGroupEvents.modifyEntriesEvent(MAIN_TAB_KEY)
-                .register(entries -> entries.accept(ModItems.ACCOUNT_CARD));
+                .register(entries -> {
+                    entries.accept(ModItems.ACCOUNT_CARD);
+                    entries.accept(ModItems.WINDWARD_FORMATION_HELMET);
+                    entries.accept(ModItems.WINDWARD_FORMATION_CHESTPLATE);
+                    entries.accept(ModItems.WINDWARD_FORMATION_LEGGINGS);
+                    entries.accept(ModItems.WINDWARD_FORMATION_BOOTS);
+                });
     }
 
     private ModCreativeTabs() {}

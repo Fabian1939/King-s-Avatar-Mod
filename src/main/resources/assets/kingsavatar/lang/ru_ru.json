@@ -1,4 +1,8 @@
 {
   "itemGroup.kingsavatar.main": "Аватар короля",
-  "item.kingsavatar.account_card": "Карта аккаунта Glory"
+  "item.kingsavatar.account_card": "Карта аккаунта Glory",
+  "item.kingsavatar.windward_formation_helmet": "Шлем «Ветровой формации»",
+  "item.kingsavatar.windward_formation_chestplate": "Нагрудник «Ветровой формации»",
+  "item.kingsavatar.windward_formation_leggings": "Поножи «Ветровой формации»",
+  "item.kingsavatar.windward_formation_boots": "Ботинки «Ветровой формации»"
 }
