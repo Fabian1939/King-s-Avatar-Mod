@@ -38,9 +38,7 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    modImplementation files("libs/trinkets-3.10.0.jar")
-    modImplementation files("libs/cardinal-components-base-6.1.0.jar")
-    modImplementation files("libs/cardinal-components-entity-6.1.0.jar")
+    modImplementation "dev.emi:trinkets:${project.trinkets_version}"
 }
 
 processResources {
