@@ -8,6 +8,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SwordItem;
 
 public final class ModItems {
     // Карта аккаунта Glory — первый тестовый предмет.
@@ -68,6 +69,31 @@ public final class ModItems {
     // «Silver of Life» — серебряный щит-пластина Tide (301 Degrees).
     public static final Item SILVER_OF_LIFE = register("silver_of_life",
             new SilverOfLifeItem(new Item.Properties().durability(512).rarity(Rarity.RARE)));
+
+    // «Wall of Sigh» — серебряный щит-пластина Angelica (Tiny Herb).
+    public static final Item WALL_OF_SIGH = register("wall_of_sigh",
+            new WallOfSighItem(new Item.Properties().durability(512).rarity(Rarity.RARE)));
+
+    // Световые мечи (Light Saber) — серебряные клинки.
+    public static final Item WHITE_LIGHTSABER = register("white_lightsaber",
+        new LightSaberItem(SilverTier.INSTANCE, new Item.Properties()
+                .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
+
+    public static final Item ICE_RAIN = register("ice_rain",
+        new LightSaberItem(SilverTier.INSTANCE, new Item.Properties()
+                .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
+
+    public static final Item AQUA_LIGHTNING = register("aqua_lightning",
+        new LightSaberItem(SilverTier.INSTANCE, new Item.Properties()
+                .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
+
+    public static final Item LINGERING_ICE = register("lingering_ice",
+        new LightSaberItem(SilverTier.INSTANCE, new Item.Properties()
+                .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
+
+    public static final Item CHASING_SPIRITS = register("chasing_spirits",
+        new LightSaberItem(SilverTier.INSTANCE, new Item.Properties()
+                .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
 
     private static Item register(String name, Item item) {
         return Registry.register(BuiltInRegistries.ITEM,

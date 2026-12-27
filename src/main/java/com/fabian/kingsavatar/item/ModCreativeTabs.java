@@ -40,6 +40,12 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.SHATTERED_DIVINITY);
                     entries.accept(ModItems.HURRICANE_RING);
                     entries.accept(ModItems.SILVER_OF_LIFE);
+                    entries.accept(ModItems.WALL_OF_SIGH);
+                    entries.accept(ModItems.WHITE_LIGHTSABER);
+                    entries.accept(ModItems.ICE_RAIN);
+                    entries.accept(ModItems.AQUA_LIGHTNING);
+                    entries.accept(ModItems.LINGERING_ICE);
+                    entries.accept(ModItems.CHASING_SPIRITS);
                 });
     }
 
