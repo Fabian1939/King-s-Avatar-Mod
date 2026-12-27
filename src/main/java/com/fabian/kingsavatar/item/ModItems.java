@@ -127,6 +127,30 @@ public final class ModItems {
     public static final Item NIGHT_BEYOND_BORDERS = melee("night_beyond_borders");
     public static final Item BLOOD_VANISHING_SOUL = melee("blood_vanishing_soul");
 
+    // --- Патроны для огнестрельного оружия ---
+    public static final Item PISTOL_AMMO = register("pistol_ammo",
+            new AmmoItem(new Item.Properties(), "tooltip.kingsavatar.ammo.pistol"));
+    public static final Item RIFLE_AMMO = register("rifle_ammo",
+            new AmmoItem(new Item.Properties(), "tooltip.kingsavatar.ammo.rifle"));
+    public static final Item GATLING_AMMO = register("gatling_ammo",
+            new AmmoItem(new Item.Properties(), "tooltip.kingsavatar.ammo.gatling"));
+    public static final Item HAND_CANNON_AMMO = register("hand_cannon_ammo",
+            new AmmoItem(new Item.Properties(), "tooltip.kingsavatar.ammo.hand_cannon"));
+
+    // --- Огнестрельное оружие (без ближнего боя, стрельба по типу лука) ---
+    // Rifle (винтовочный патрон, зарядка 16 тиков)
+    public static final Item DRIFTING = firearm("drifting", FirearmType.RIFLE);
+    public static final Item FLASHING_SHADOW = firearm("flashing_shadow", FirearmType.RIFLE);
+    // Hand Cannon (патрон для ручной пушки, зарядка 20 тиков — как лук)
+    public static final Item DEVOURING_SUN = firearm("devouring_sun", FirearmType.HAND_CANNON);
+    // Automatic Pistol (пистолетный патрон, зарядка 8 тиков)
+    public static final Item BRIGHT_BLOSSOMS_PISTOL = firearm("bright_blossoms_pistol", FirearmType.AUTOMATIC_PISTOL);
+    public static final Item HUNTING_SEEKER = firearm("hunting_seeker", FirearmType.AUTOMATIC_PISTOL);
+    // Left Revolver (пистолетный патрон, зарядка 12 тиков)
+    public static final Item SHATTERED_FROST = firearm("shattered_frost", FirearmType.REVOLVER);
+    // Right Revolver (пистолетный патрон, зарядка 12 тиков — как Left Revolver)
+    public static final Item WILDFIRE = firearm("wildfire", FirearmType.REVOLVER);
+
     // --- Прочее оружие (пока ближний бой, характеристики железного меча) ---
     // Dual Swords (один предмет — пара клинков)
     public static final Item DANCING_SHADOWS = ironMelee("dancing_shadows");
@@ -135,26 +159,14 @@ public final class ModItems {
     // Sceptre
     public static final Item DEATHS_HAND = ironMelee("deaths_hand");
     public static final Item DEATHS_HAND_WINDWARD = ironMelee("deaths_hand_windward");
-    // Rifle
-    public static final Item DRIFTING = ironMelee("drifting");
-    public static final Item FLASHING_SHADOW = ironMelee("flashing_shadow");
-    // Hand Cannon
-    public static final Item DEVOURING_SUN = ironMelee("devouring_sun");
-    // Automatic Pistol
-    public static final Item BRIGHT_BLOSSOMS_PISTOL = ironMelee("bright_blossoms_pistol");
-    public static final Item HUNTING_SEEKER = ironMelee("hunting_seeker");
     // Magic Staff
     public static final Item RAVAGING_WIND = ironMelee("ravaging_wind");
     public static final Item BLUE_RIVER_STAFF = ironMelee("blue_river_staff");
-    // Left Revolver
-    public static final Item SHATTERED_FROST = ironMelee("shattered_frost");
-    // Right Revolver
-    public static final Item WILDFIRE = ironMelee("wildfire");
     // Broom
     public static final Item MORNING_DEW = ironMelee("morning_dew");
     public static final Item STARDUST_EXTERMINATION = ironMelee("stardust_extermination");
 
-    // Зонт Lord Grim «Myriad Manifestation Umbrella» — 14 форм (включая закрытый зонт) в одном предмете.
+    // Зонт Lord Grim «Myriad Manifestation Umbrella» — 14 форм (включая закрытый зонт и Gatling Gun) в одном предмете.
     public static final Item MYRIAD_MANIFESTATION_UMBRELLA = register("myriad_manifestation_umbrella",
             new MyriadManifestationUmbrellaItem(SilverTier.INSTANCE, new Item.Properties()
                     .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))
@@ -170,6 +182,12 @@ public final class ModItems {
     private static Item ironMelee(String name) {
         return register(name, new MeleeWeaponItem(Tiers.IRON, new Item.Properties()
                 .attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4F))));
+    }
+
+    /** Огнестрельное оружие без ближнего боя (прочность как у железного оружия). */
+    private static Item firearm(String name, FirearmType type) {
+        return register(name, new FirearmItem(type, new Item.Properties()
+                .durability(FirearmItem.DEFAULT_DURABILITY)));
     }
 
     private static Item register(String name, Item item) {

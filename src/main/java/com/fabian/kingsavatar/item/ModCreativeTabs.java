@@ -80,6 +80,10 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.BLUE_RIVER_STAFF);
                     entries.accept(ModItems.SHATTERED_FROST);
                     entries.accept(ModItems.WILDFIRE);
+                    entries.accept(ModItems.PISTOL_AMMO);
+                    entries.accept(ModItems.RIFLE_AMMO);
+                    entries.accept(ModItems.GATLING_AMMO);
+                    entries.accept(ModItems.HAND_CANNON_AMMO);
                     entries.accept(ModItems.MORNING_DEW);
                     entries.accept(ModItems.STARDUST_EXTERMINATION);
                     entries.accept(ModItems.MYRIAD_MANIFESTATION_UMBRELLA);

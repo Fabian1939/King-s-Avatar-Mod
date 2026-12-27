@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "G",
+    "I"
+  ],
+  "result": {
+    "count": 8,
+    "id": "kingsavatar:pistol_ammo"
+  }
+}
