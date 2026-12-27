@@ -2,6 +2,7 @@ package com.fabian.kingsavatar.client;
 
 import com.fabian.kingsavatar.client.MechanicsTableScreen;
 import com.fabian.kingsavatar.item.MyriadManifestationUmbrellaItem;
+import com.fabian.kingsavatar.item.UmbrellaForm;
 import com.fabian.kingsavatar.network.ModNetworking;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -54,7 +55,8 @@ public final class UmbrellaClientHandler {
             int form = entry.getKey();
             boolean down = InputConstants.isKeyDown(window, entry.getValue());
             boolean was = UmbrellaConfig.wasDown(form);
-            if (down && !was && !UmbrellaConfig.isDisabled(form) && form != current) {
+            if (form >= 0 && form < UmbrellaForm.count()
+                    && down && !was && !UmbrellaConfig.isDisabled(form) && form != current) {
                 ClientPlayNetworking.send(new ModNetworking.SetUmbrellaFormPayload(form));
                 current = form;
             }

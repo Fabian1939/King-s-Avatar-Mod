@@ -154,7 +154,7 @@ public final class ModItems {
     public static final Item MORNING_DEW = ironMelee("morning_dew");
     public static final Item STARDUST_EXTERMINATION = ironMelee("stardust_extermination");
 
-    // Зонт Lord Grim «Myriad Manifestation Umbrella» — 13 форм в одном предмете.
+    // Зонт Lord Grim «Myriad Manifestation Umbrella» — 14 форм (включая закрытый зонт) в одном предмете.
     public static final Item MYRIAD_MANIFESTATION_UMBRELLA = register("myriad_manifestation_umbrella",
             new MyriadManifestationUmbrellaItem(SilverTier.INSTANCE, new Item.Properties()
                     .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))

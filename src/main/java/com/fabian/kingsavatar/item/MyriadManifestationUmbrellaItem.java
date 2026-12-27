@@ -12,34 +12,40 @@ import net.minecraft.world.item.component.CustomModelData;
 import java.util.List;
 
 /**
- * «Myriad Manifestation Umbrella» (Lord Grim) — одно оружие с 13 формами.
- * Текущая форма хранится в custom_model_data (0 = закрытый зонт, 1..13 = формы),
+ * «Myriad Manifestation Umbrella» (Lord Grim) — одно оружие с 14 формами (включая закрытый зонт).
+ * Текущая форма хранится в custom_model_data (0 / отсутствует = закрытый зонт, 1..13 = формы),
  * благодаря чему иконка предмета переключается моделью.
  */
 public class MyriadManifestationUmbrellaItem extends SwordItem {
-    /** Закрытый зонт — не входит в цикл, но является стартовым состоянием. */
-    public static final int CLOSED_FORM = -1;
+    /** Индекс режима закрытого зонта (стартовое состояние, как в креативном инвентаре). */
+    public static final int CLOSED_FORM = UmbrellaForm.CLOSED.ordinal();
 
     public MyriadManifestationUmbrellaItem(Tier tier, Properties properties) {
         super(tier, properties);
     }
 
-    /** Индекс текущей формы или CLOSED_FORM. */
+    /** Индекс текущей формы (0 = закрытый зонт, 1..13 = формы оружия). */
     public static int getForm(ItemStack stack) {
         CustomModelData data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
-        return data == null ? CLOSED_FORM : data.value() - 1;
+        if (data == null || data.value() <= 0) {
+            return CLOSED_FORM;
+        }
+        return Math.floorMod(data.value(), UmbrellaForm.count());
     }
 
     public static void setForm(ItemStack stack, int form) {
-        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(form + 1));
+        int normalized = Math.floorMod(form, UmbrellaForm.count());
+        if (normalized == CLOSED_FORM) {
+            stack.remove(DataComponents.CUSTOM_MODEL_DATA);
+        } else {
+            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(normalized));
+        }
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         int form = getForm(stack);
-        Component formName = form == CLOSED_FORM
-                ? Component.translatable("form.kingsavatar.umbrella.closed")
-                : Component.translatable(UmbrellaForm.byIndex(form).translationKey());
+        Component formName = Component.translatable(UmbrellaForm.byIndex(form).translationKey());
         tooltip.add(Component.translatable("item.kingsavatar.myriad_manifestation_umbrella.form", formName)
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.kingsavatar.myriad_manifestation_umbrella.hint")

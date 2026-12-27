@@ -1,6 +1,7 @@
 package com.fabian.kingsavatar.item;
 
 import com.fabian.kingsavatar.KingsAvatarMod;
+import com.fabian.kingsavatar.block.ModBlocks;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
@@ -10,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 
 public final class ModCreativeTabs {
@@ -81,8 +83,12 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.MORNING_DEW);
                     entries.accept(ModItems.STARDUST_EXTERMINATION);
                     entries.accept(ModItems.MYRIAD_MANIFESTATION_UMBRELLA);
-                    entries.accept(com.fabian.kingsavatar.block.ModBlocks.MECHANICS_TABLE_ITEM);
+                    entries.accept(ModBlocks.MECHANICS_TABLE_ITEM);
                 });
+
+        // Дублируем Стол механика в ванильную вкладку «Functional Blocks».
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+                .register(entries -> entries.accept(ModBlocks.MECHANICS_TABLE_ITEM));
     }
 
     private ModCreativeTabs() {}

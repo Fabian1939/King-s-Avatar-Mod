@@ -81,7 +81,7 @@ public final class UmbrellaConfig {
         return key == null ? -1 : key;
     }
 
-    /** Следующая форма цикла с учётом отключённых; current = -1 для закрытого зонта. */
+    /** Следующая форма цикла с учётом отключённых (0 = закрытый зонт, 1..13 = формы оружия). */
     public static int nextForm(int current) {
         int count = UmbrellaForm.count();
         for (int i = 1; i <= count; i++) {

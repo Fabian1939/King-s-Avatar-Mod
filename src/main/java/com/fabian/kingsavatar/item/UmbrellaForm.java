@@ -1,7 +1,8 @@
 package com.fabian.kingsavatar.item;
 
-/** 13 форм зонта Lord Grim «Myriad Manifestation Umbrella» в порядке цикла. */
+/** 14 форм зонта Lord Grim «Myriad Manifestation Umbrella» в порядке цикла (0 = закрытый зонт). */
 public enum UmbrellaForm {
+    CLOSED("closed"),
     CLAW("claw"),
     TONFA("tonfa"),
     GATLING_GUN("gatling_gun"),
