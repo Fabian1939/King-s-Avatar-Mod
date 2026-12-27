@@ -80,6 +80,8 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.WILDFIRE);
                     entries.accept(ModItems.MORNING_DEW);
                     entries.accept(ModItems.STARDUST_EXTERMINATION);
+                    entries.accept(ModItems.MYRIAD_MANIFESTATION_UMBRELLA);
+                    entries.accept(com.fabian.kingsavatar.block.ModBlocks.MECHANICS_TABLE_ITEM);
                 });
     }
 

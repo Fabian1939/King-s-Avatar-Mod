@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kingsavatar:item/umbrella"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "kingsavatar:item/umbrella_claw"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "kingsavatar:item/umbrella_tonfa"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "kingsavatar:item/umbrella_gatling_gun"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "kingsavatar:item/umbrella_mechanical_box"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "kingsavatar:item/umbrella_magic_staff"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "kingsavatar:item/umbrella_battle_lance"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "kingsavatar:item/umbrella_ninjato"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "kingsavatar:item/umbrella_dual_swords"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "kingsavatar:item/umbrella_war_scythe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "kingsavatar:item/umbrella_shield"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "kingsavatar:item/umbrella_knights_sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "kingsavatar:item/umbrella_tachi"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "kingsavatar:item/umbrella_broadsword"
+    }
+  ]
+}
