@@ -39,6 +39,7 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.DUST_DAWN);
                     entries.accept(ModItems.SHATTERED_DIVINITY);
                     entries.accept(ModItems.HURRICANE_RING);
+                    entries.accept(ModItems.SILVER_OF_LIFE);
                 });
     }
 

@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 
 public final class ModItems {
     // Карта аккаунта Glory — первый тестовый предмет.
@@ -62,6 +63,11 @@ public final class ModItems {
                     LordGrimTrinketItem.attribute(Attributes.MOVEMENT_SPEED, "hurricane_ring_speed", 0.05)
                             .andThen(LordGrimTrinketItem.attribute(Attributes.ATTACK_SPEED,
                                     "hurricane_ring_attack_speed", 0.05))));
+
+    // Оружие.
+    // «Silver of Life» — серебряный щит-пластина Tide (301 Degrees).
+    public static final Item SILVER_OF_LIFE = register("silver_of_life",
+            new SilverOfLifeItem(new Item.Properties().durability(512).rarity(Rarity.RARE)));
 
     private static Item register(String name, Item item) {
         return Registry.register(BuiltInRegistries.ITEM,
