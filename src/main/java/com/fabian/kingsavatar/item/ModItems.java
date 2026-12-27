@@ -95,6 +95,43 @@ public final class ModItems {
         new LightSaberItem(SilverTier.INSTANCE, new Item.Properties()
                 .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
 
+    // --- Оружие ближнего боя серебряного уровня (MeleeWeaponItem) ---
+    // Great Sword
+    public static final Item RUSHING_THUNDER_SWORD = melee("rushing_thunder_sword");
+    public static final Item BURIAL_BLOSSOMS = melee("burial_blossoms");
+    public static final Item FLAME_SHADOW = melee("flame_shadow");
+    // Battle Lance
+    public static final Item DANCING_FIRE_FLOWING_FLAME = melee("dancing_fire_flowing_flame");
+    public static final Item EVIL_ANNIHILATION = melee("evil_annihilation");
+    // Glove
+    public static final Item MIRRORED_MOON = melee("mirrored_moon");
+    public static final Item FLAME_FISTS = melee("flame_fists");
+    // Ninjato
+    public static final Item SIXTEEN_LEAVES = melee("sixteen_leaves");
+    public static final Item SIXTEEN_NIGHTS = melee("sixteen_nights");
+    // Tachi
+    public static final Item SNOW_STRIPE = melee("snow_stripe");
+    public static final Item FOUR_HEAVENLY_WHEELS = melee("four_heavenly_wheels");
+    public static final Item GHOST_KILLER_SEAL = melee("ghost_killer_seal");
+    public static final Item HEAVENLY_CRIMSON_LOTUS = melee("heavenly_crimson_lotus");
+    // Short Sword
+    public static final Item DIVINE_CHAIN = melee("divine_chain");
+    // Scythe
+    public static final Item DEATH_SAVVY = melee("death_savvy");
+    // Dagger
+    public static final Item SILENT_ROAR = melee("silent_roar");
+    // Tonfa
+    public static final Item FLYING_DROPS_TONFA = melee("flying_drops_tonfa");
+    // Claw
+    public static final Item NIGHT_BEYOND_BORDERS = melee("night_beyond_borders");
+    public static final Item BLOOD_VANISHING_SOUL = melee("blood_vanishing_soul");
+
+    /** Ближний бой: урон/скорость как у светового меча SilverTier. */
+    private static Item melee(String name) {
+        return register(name, new MeleeWeaponItem(SilverTier.INSTANCE, new Item.Properties()
+                .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
+    }
+
     private static Item register(String name, Item item) {
         return Registry.register(BuiltInRegistries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(KingsAvatarMod.MOD_ID, name), item);

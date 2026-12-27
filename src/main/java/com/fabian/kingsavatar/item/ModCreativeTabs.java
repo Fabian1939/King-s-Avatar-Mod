@@ -46,6 +46,25 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.AQUA_LIGHTNING);
                     entries.accept(ModItems.LINGERING_ICE);
                     entries.accept(ModItems.CHASING_SPIRITS);
+                    entries.accept(ModItems.RUSHING_THUNDER_SWORD);
+                    entries.accept(ModItems.BURIAL_BLOSSOMS);
+                    entries.accept(ModItems.FLAME_SHADOW);
+                    entries.accept(ModItems.DANCING_FIRE_FLOWING_FLAME);
+                    entries.accept(ModItems.EVIL_ANNIHILATION);
+                    entries.accept(ModItems.MIRRORED_MOON);
+                    entries.accept(ModItems.FLAME_FISTS);
+                    entries.accept(ModItems.SIXTEEN_LEAVES);
+                    entries.accept(ModItems.SIXTEEN_NIGHTS);
+                    entries.accept(ModItems.SNOW_STRIPE);
+                    entries.accept(ModItems.FOUR_HEAVENLY_WHEELS);
+                    entries.accept(ModItems.GHOST_KILLER_SEAL);
+                    entries.accept(ModItems.HEAVENLY_CRIMSON_LOTUS);
+                    entries.accept(ModItems.DIVINE_CHAIN);
+                    entries.accept(ModItems.DEATH_SAVVY);
+                    entries.accept(ModItems.SILENT_ROAR);
+                    entries.accept(ModItems.FLYING_DROPS_TONFA);
+                    entries.accept(ModItems.NIGHT_BEYOND_BORDERS);
+                    entries.accept(ModItems.BLOOD_VANISHING_SOUL);
                 });
     }
 
