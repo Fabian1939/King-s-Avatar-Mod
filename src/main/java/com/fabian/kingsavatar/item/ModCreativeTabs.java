@@ -65,6 +65,21 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.FLYING_DROPS_TONFA);
                     entries.accept(ModItems.NIGHT_BEYOND_BORDERS);
                     entries.accept(ModItems.BLOOD_VANISHING_SOUL);
+                    entries.accept(ModItems.DANCING_SHADOWS);
+                    entries.accept(ModItems.CURSE_OF_DESTRUCTION);
+                    entries.accept(ModItems.DEATHS_HAND);
+                    entries.accept(ModItems.DEATHS_HAND_WINDWARD);
+                    entries.accept(ModItems.DRIFTING);
+                    entries.accept(ModItems.FLASHING_SHADOW);
+                    entries.accept(ModItems.DEVOURING_SUN);
+                    entries.accept(ModItems.BRIGHT_BLOSSOMS_PISTOL);
+                    entries.accept(ModItems.HUNTING_SEEKER);
+                    entries.accept(ModItems.RAVAGING_WIND);
+                    entries.accept(ModItems.BLUE_RIVER_STAFF);
+                    entries.accept(ModItems.SHATTERED_FROST);
+                    entries.accept(ModItems.WILDFIRE);
+                    entries.accept(ModItems.MORNING_DEW);
+                    entries.accept(ModItems.STARDUST_EXTERMINATION);
                 });
     }
 

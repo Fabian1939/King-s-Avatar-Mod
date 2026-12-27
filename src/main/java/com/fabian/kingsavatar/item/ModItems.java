@@ -9,6 +9,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 
 public final class ModItems {
     // Карта аккаунта Glory — первый тестовый предмет.
@@ -126,10 +127,43 @@ public final class ModItems {
     public static final Item NIGHT_BEYOND_BORDERS = melee("night_beyond_borders");
     public static final Item BLOOD_VANISHING_SOUL = melee("blood_vanishing_soul");
 
+    // --- Прочее оружие (пока ближний бой, характеристики железного меча) ---
+    // Dual Swords (один предмет — пара клинков)
+    public static final Item DANCING_SHADOWS = ironMelee("dancing_shadows");
+    // Cane
+    public static final Item CURSE_OF_DESTRUCTION = ironMelee("curse_of_destruction");
+    // Sceptre
+    public static final Item DEATHS_HAND = ironMelee("deaths_hand");
+    public static final Item DEATHS_HAND_WINDWARD = ironMelee("deaths_hand_windward");
+    // Rifle
+    public static final Item DRIFTING = ironMelee("drifting");
+    public static final Item FLASHING_SHADOW = ironMelee("flashing_shadow");
+    // Hand Cannon
+    public static final Item DEVOURING_SUN = ironMelee("devouring_sun");
+    // Automatic Pistol
+    public static final Item BRIGHT_BLOSSOMS_PISTOL = ironMelee("bright_blossoms_pistol");
+    public static final Item HUNTING_SEEKER = ironMelee("hunting_seeker");
+    // Magic Staff
+    public static final Item RAVAGING_WIND = ironMelee("ravaging_wind");
+    public static final Item BLUE_RIVER_STAFF = ironMelee("blue_river_staff");
+    // Left Revolver
+    public static final Item SHATTERED_FROST = ironMelee("shattered_frost");
+    // Right Revolver
+    public static final Item WILDFIRE = ironMelee("wildfire");
+    // Broom
+    public static final Item MORNING_DEW = ironMelee("morning_dew");
+    public static final Item STARDUST_EXTERMINATION = ironMelee("stardust_extermination");
+
     /** Ближний бой: урон/скорость как у светового меча SilverTier. */
     private static Item melee(String name) {
         return register(name, new MeleeWeaponItem(SilverTier.INSTANCE, new Item.Properties()
                 .attributes(SwordItem.createAttributes(SilverTier.INSTANCE, 3, -2.4F))));
+    }
+
+    /** Ближний бой с характеристиками железного меча. */
+    private static Item ironMelee(String name) {
+        return register(name, new MeleeWeaponItem(Tiers.IRON, new Item.Properties()
+                .attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4F))));
     }
 
     private static Item register(String name, Item item) {
