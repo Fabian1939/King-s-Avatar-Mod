@@ -19,7 +19,6 @@ public class RangedWeaponTextures {
 
         // --- Sceptre ---
         recolor(bone, out + "/deaths_hand.png", pal(60, 30, 35, 140, 80, 90, 220, 170, 180));
-        recolor(bone, out + "/deaths_hand_windward.png", pal(35, 40, 65, 90, 105, 150, 175, 195, 235));
 
         // --- Rifle / Hand Cannon / Automatic Pistol / Revolvers ---
         recolor(crossbow, out + "/drifting.png", pal(45, 45, 50, 105, 105, 115, 180, 180, 190));

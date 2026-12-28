@@ -622,9 +622,9 @@ public class MagicAssetsGenerator {
                     "kingsavatar:morning_dew",
                     "kingsavatar:stardust_extermination",
                     "kingsavatar:deaths_hand",
-                    "kingsavatar:deaths_hand_windward",
                     "kingsavatar:curse_of_destruction",
-                    "kingsavatar:cross",
+                    "kingsavatar:holy_contract",
+                    "kingsavatar:angels_wings",
                     "kingsavatar:myriad_manifestation_umbrella"
                   ]
                 }
@@ -726,8 +726,10 @@ public class MagicAssetsGenerator {
         ru.put("item.kingsavatar.umbrella.magic_staff_hint", "Магический посох: без ближней атаки; заклинания из экипированной книги");
         en.put("item.kingsavatar.magic_weapon.hint", "Magic weapon: no melee attack. Casts spells from the equipped Spell Book");
         ru.put("item.kingsavatar.magic_weapon.hint", "Магическое оружие: без ближней атаки. Заклинания из экипированной книги");
-        en.put("item.kingsavatar.cross", "Cross");
-        ru.put("item.kingsavatar.cross", "Крест");
+        en.put("item.kingsavatar.holy_contract", "Holy Contract");
+        ru.put("item.kingsavatar.holy_contract", "Священный контракт");
+        en.put("item.kingsavatar.angels_wings", "Angel's Wings");
+        ru.put("item.kingsavatar.angels_wings", "Крылья ангела");
 
         Files.writeString(enPath, writeFlatJson(en), StandardCharsets.UTF_8);
         Files.writeString(ruPath, writeFlatJson(ru), StandardCharsets.UTF_8);

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "kingsavatar:item/cross"
+    "layer0": "kingsavatar:item/angels_wings"
   }
 }

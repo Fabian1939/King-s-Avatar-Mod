@@ -160,9 +160,9 @@ public final class ModItems {
     public static final Item CURSE_OF_DESTRUCTION = magicWeapon("curse_of_destruction");
     // Sceptre (жезл Чернокнижника)
     public static final Item DEATHS_HAND = magicWeapon("deaths_hand");
-    public static final Item DEATHS_HAND_WINDWARD = magicWeapon("deaths_hand_windward");
-    // Cross (крест Священника)
-    public static final Item CROSS = magicWeapon("cross");
+    // Cross (кресты Клерика — названия по Fandom Wiki)
+    public static final Item HOLY_CONTRACT = magicWeapon("holy_contract");
+    public static final Item ANGELS_WINGS = magicWeapon("angels_wings");
     // Magic Staff (магические посохи)
     public static final Item RAVAGING_WIND = magicWeapon("ravaging_wind");
     public static final Item BLUE_RIVER_STAFF = magicWeapon("blue_river_staff");

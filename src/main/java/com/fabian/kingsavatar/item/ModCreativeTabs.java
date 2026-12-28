@@ -71,7 +71,6 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.DANCING_SHADOWS);
                     entries.accept(ModItems.CURSE_OF_DESTRUCTION);
                     entries.accept(ModItems.DEATHS_HAND);
-                    entries.accept(ModItems.DEATHS_HAND_WINDWARD);
                     entries.accept(ModItems.DRIFTING);
                     entries.accept(ModItems.FLASHING_SHADOW);
                     entries.accept(ModItems.DEVOURING_SUN);
@@ -87,7 +86,8 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.HAND_CANNON_AMMO);
                     entries.accept(ModItems.MORNING_DEW);
                     entries.accept(ModItems.STARDUST_EXTERMINATION);
-                    entries.accept(ModItems.CROSS);
+                    entries.accept(ModItems.HOLY_CONTRACT);
+                    entries.accept(ModItems.ANGELS_WINGS);
                     entries.accept(ModItems.MYRIAD_MANIFESTATION_UMBRELLA);
                     entries.accept(ModBlocks.MECHANICS_TABLE_ITEM);
                     // Все 25 книг заклинаний Glory (24 класса + 1 бесклассовая).
