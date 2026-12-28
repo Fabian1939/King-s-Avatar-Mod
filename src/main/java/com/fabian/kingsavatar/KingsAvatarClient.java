@@ -1,5 +1,8 @@
 package com.fabian.kingsavatar;
 
+import com.fabian.kingsavatar.client.FirearmClientHandler;
+import com.fabian.kingsavatar.client.FirearmHud;
+import com.fabian.kingsavatar.client.FirearmKeybinds;
 import com.fabian.kingsavatar.client.KingsAvatarTrinketRenderer;
 import com.fabian.kingsavatar.client.UmbrellaClientHandler;
 import com.fabian.kingsavatar.client.UmbrellaConfig;
@@ -14,6 +17,7 @@ import dev.emi.trinkets.api.client.TrinketRendererRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 /** Клиентская инициализация: регистрация рендереров аксессуаров, снарядов, призванных существ и клавиш зонта. */
@@ -52,5 +56,10 @@ public class KingsAvatarClient implements ClientModInitializer {
         UmbrellaKeybinds.init();
         UmbrellaConfig.load();
         UmbrellaClientHandler.init();
+
+        // Огнестрельное оружие в стиле TAC/TACZ: клавиши, ввод/отдача и HUD.
+        FirearmKeybinds.init();
+        FirearmClientHandler.init();
+        HudRenderCallback.EVENT.register((graphics, deltaTracker) -> FirearmHud.render(graphics));
     }
 }

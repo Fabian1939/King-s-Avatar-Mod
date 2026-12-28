@@ -57,7 +57,10 @@
   "tooltip.kingsavatar.ammo.gatling": "Патроны для пулемёта Гатлинга",
   "tooltip.kingsavatar.ammo.hand_cannon": "Патроны для ручных пушек",
   "item.kingsavatar.firearm.ammo": "Патроны: %s",
-  "item.kingsavatar.firearm.charge_time": "Полная зарядка: %s с",
+  "item.kingsavatar.firearm.mag": "Магазин: %s/%s",
+  "item.kingsavatar.firearm.mode": "Режим огня: %s",
+  "item.kingsavatar.firearm.damage": "Урон: %s",
+  "item.kingsavatar.firearm.rpm": "Скорострельность: %s выстр/мин",
   "item.kingsavatar.morning_dew": "Утренняя роса",
   "item.kingsavatar.stardust_extermination": "Звёздное истребление",
   "item.kingsavatar.holy_contract": "Священный контракт",
@@ -230,5 +233,10 @@
   "entity.kingsavatar.fire_hydra": "Огненная гидра",
   "entity.kingsavatar.frost_elemental": "Морозный элементаль",
   "item.kingsavatar.umbrella.magic_staff_hint": "Магический посох: без ближней атаки; заклинания из экипированной книги",
-  "item.kingsavatar.magic_weapon.hint": "Магическое оружие: без ближней атаки. Заклинания из экипированной книги"
+  "item.kingsavatar.magic_weapon.hint": "Магическое оружие: без ближней атаки. Заклинания из экипированной книги",
+  "fire_mode.kingsavatar.semi": "Одиночный",
+  "fire_mode.kingsavatar.auto": "Авто",
+  "fire_mode.kingsavatar.burst": "Очередь",
+  "key.kingsavatar.firearm.reload": "Перезарядка",
+  "key.kingsavatar.firearm.switch_mode": "Сменить режим огня"
 }

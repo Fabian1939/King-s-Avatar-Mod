@@ -4,70 +4,118 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 
 /**
- * Типы огнестрельного оружия с параметрами стрельбы (аналогично луку Minecraft).
- * Скорость зарядки (от самой быстрой к самой медленной):
- * Gatling Gun (4 тика) < Automatic Pistol (8) < Revolvers (12) < Rifle (16) < Hand Cannon (20, как лук).
+ * Типы огнестрельного оружия с баллистикой и обращением в стиле TAC / TACZ:
+ * скорострельность (RPM), магазин, скорость и гравитация пули, пробитие,
+ * множитель хедшота, игнор брони, падение урона по дистанции, режимы огня,
+ * разброс по стойкам, отдача, прицеливание (ADS) и перезарядка.
  */
 public enum FirearmType {
-    GATLING_GUN("gatling_gun", 4, 3.0F, 1.5D, 1.2F, 1.40F, "tooltip.kingsavatar.ammo.gatling"),
-    AUTOMATIC_PISTOL("automatic_pistol", 8, 2.8F, 1.8D, 0.8F, 1.30F, "tooltip.kingsavatar.ammo.pistol"),
-    REVOLVER("revolver", 12, 3.0F, 2.0D, 0.4F, 1.15F, "tooltip.kingsavatar.ammo.pistol"),
-    RIFLE("rifle", 16, 3.2F, 2.5D, 0.15F, 0.95F, "tooltip.kingsavatar.ammo.rifle"),
-    HAND_CANNON("hand_cannon", 20, 2.8F, 3.5D, 0.6F, 0.70F, "tooltip.kingsavatar.ammo.hand_cannon");
+    GATLING_GUN(stats("gatling_gun", 1200, 100, 12.0F, 0.05F, 4.0D, 1, 1.5D, 0.20D,
+            tiers(new double[][]{{25, 4.0}, {50, 3.0}, {Double.MAX_VALUE, 2.0}}),
+            new FireMode[]{FireMode.AUTO}, 3.0F, 0.35F, 1.6F, 0.6F, 0.35F, 6.0F, 0.25F,
+            0.5F, 0.30F, 0.75F, 6, 60, 50, false, 1.40F), "tooltip.kingsavatar.ammo.gatling"),
+    AUTOMATIC_PISTOL(stats("automatic_pistol", 400, 15, 10.0F, 0.05F, 5.0D, 0, 1.5D, 0.10D,
+            tiers(new double[][]{{20, 5.0}, {40, 4.0}, {Double.MAX_VALUE, 3.0}}),
+            new FireMode[]{FireMode.SEMI, FireMode.AUTO}, 2.0F, 0.30F, 1.5F, 0.6F, 0.5F, 4.0F, 0.30F,
+            0.6F, 0.25F, 0.70F, 5, 30, 40, true, 1.30F), "tooltip.kingsavatar.ammo.pistol"),
+    REVOLVER(stats("revolver", 150, 6, 11.0F, 0.05F, 8.0D, 0, 2.0D, 0.25D,
+            tiers(new double[][]{{25, 8.0}, {50, 6.5}, {Double.MAX_VALUE, 5.0}}),
+            new FireMode[]{FireMode.SEMI}, 1.6F, 0.25F, 1.5F, 0.6F, 0.6F, 3.0F, 0.35F,
+            1.5F, 0.40F, 0.70F, 5, 35, 40, true, 1.15F), "tooltip.kingsavatar.ammo.pistol"),
+    RIFLE(stats("rifle", 600, 30, 14.0F, 0.05F, 7.0D, 1, 1.5D, 0.25D,
+            tiers(new double[][]{{30, 7.0}, {60, 5.5}, {Double.MAX_VALUE, 4.0}}),
+            new FireMode[]{FireMode.SEMI, FireMode.AUTO, FireMode.BURST}, 1.5F, 0.25F, 1.5F, 0.6F, 0.4F, 4.0F, 0.30F,
+            0.8F, 0.30F, 0.55F, 5, 35, 45, true, 0.95F), "tooltip.kingsavatar.ammo.rifle"),
+    HAND_CANNON(stats("hand_cannon", 100, 5, 13.0F, 0.06F, 12.0D, 1, 2.0D, 0.50D,
+            tiers(new double[][]{{25, 12.0}, {50, 9.0}, {Double.MAX_VALUE, 7.0}}),
+            new FireMode[]{FireMode.SEMI}, 1.8F, 0.25F, 1.5F, 0.6F, 0.8F, 3.0F, 0.40F,
+            2.5F, 0.60F, 0.65F, 5, 40, 50, true, 0.70F), "tooltip.kingsavatar.ammo.hand_cannon");
 
-    private final String id;
-    /** Время полной зарядки в тиках (20 тиков = 1 секунда, как у ванильного лука). */
-    private final int chargeTicks;
-    /** Базовая скорость снаряда при полном заряде (множитель как у BowItem: velocity * power). */
-    private final float velocity;
-    /** Базовый урон пули (передаётся в AbstractArrow.setBaseDamage). */
-    private final double baseDamage;
-    /** Разброс (меньше = точнее). */
-    private final float inaccuracy;
-    /** Базовый тон звука выстрела. */
-    private final float shootPitch;
+    /** Баллистика и обращение одного ствола (аналог gun_data.json в TACZ). */
+    public record GunStats(
+            String id, int rpm, int magSize, float bulletSpeed, float gravity, double baseDamage,
+            int pierce, double headshotMultiplier, double armorIgnore, double[][] damageTiers,
+            FireMode[] modes, float hipSpread, float adsSpreadMult, float moveSpreadMult,
+            float sneakSpreadMult, float bloomPerShot, float bloomMax, float bloomDecayPerTick,
+            float recoilPitch, float recoilYaw, float adsZoom, int adsTimeTicks,
+            int reloadTacticalTicks, int reloadEmptyTicks, boolean closedBolt, float shootPitch) {}
+
+    private final GunStats s;
     private final String ammoTooltipKey;
 
-    FirearmType(String id, int chargeTicks, float velocity, double baseDamage,
-                float inaccuracy, float shootPitch, String ammoTooltipKey) {
-        this.id = id;
-        this.chargeTicks = chargeTicks;
-        this.velocity = velocity;
-        this.baseDamage = baseDamage;
-        this.inaccuracy = inaccuracy;
-        this.shootPitch = shootPitch;
+    FirearmType(GunStats s, String ammoTooltipKey) {
+        this.s = s;
         this.ammoTooltipKey = ammoTooltipKey;
     }
 
+    private static GunStats stats(String id, int rpm, int magSize, float bulletSpeed, float gravity,
+                                  double baseDamage, int pierce, double headshot, double armorIgnore,
+                                  double[][] tiers, FireMode[] modes, float hipSpread, float adsMult,
+                                  float moveMult, float sneakMult, float bloomPerShot, float bloomMax,
+                                  float bloomDecay, float recoilPitch, float recoilYaw, float adsZoom,
+                                  int adsTime, int reloadTac, int reloadEmpty, boolean closedBolt,
+                                  float shootPitch) {
+        return new GunStats(id, rpm, magSize, bulletSpeed, gravity, baseDamage, pierce, headshot,
+                armorIgnore, tiers, modes, hipSpread, adsMult, moveMult, sneakMult, bloomPerShot,
+                bloomMax, bloomDecay, recoilPitch, recoilYaw, adsZoom, adsTime, reloadTac, reloadEmpty,
+                closedBolt, shootPitch);
+    }
+
+    private static double[][] tiers(double[][] t) {
+        return t;
+    }
+
+    public GunStats stats() {
+        return s;
+    }
+
     public String id() {
-        return id;
+        return s.id();
     }
 
-    public int chargeTicks() {
-        return chargeTicks;
+    /** Задержка между выстрелами в тиках (из RPM). */
+    public int fireDelayTicks() {
+        return Math.max(1, Math.round(1200.0F / s.rpm()));
     }
 
-    public float velocity() {
-        return velocity;
+    public int magSize() {
+        return s.magSize();
     }
 
-    public double baseDamage() {
-        return baseDamage;
+    /** Ёмкость магазина с учётом патрона в патроннике (closed bolt +1). */
+    public int capacity() {
+        return s.magSize() + (s.closedBolt() ? 1 : 0);
     }
 
-    public float inaccuracy() {
-        return inaccuracy;
+    public FireMode[] modes() {
+        return s.modes();
     }
 
-    public float shootPitch() {
-        return shootPitch;
+    public FireMode defaultMode() {
+        return s.modes()[0];
     }
 
-    public String ammoTooltipKey() {
-        return ammoTooltipKey;
+    public boolean supports(FireMode mode) {
+        for (FireMode m : s.modes()) {
+            if (m == mode) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    /** Предмет патрона, используемый данным типом оружия. */
+    /** Урон пули на дистанции (кусочные тиры как damage_adjust в TACZ). */
+    public double damageAt(double distance) {
+        double dmg = s.baseDamage();
+        for (double[] tier : s.damageTiers()) {
+            if (distance <= tier[0]) {
+                return tier[1];
+            }
+            dmg = tier[1];
+        }
+        return dmg;
+    }
+
     public Item ammoItem() {
         return switch (this) {
             case GATLING_GUN -> ModItems.GATLING_AMMO;
@@ -79,5 +127,9 @@ public enum FirearmType {
 
     public Component ammoName() {
         return Component.translatable(ammoItem().getDescriptionId());
+    }
+
+    public String ammoTooltipKey() {
+        return ammoTooltipKey;
     }
 }

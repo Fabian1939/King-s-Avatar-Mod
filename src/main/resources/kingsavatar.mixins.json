@@ -2,8 +2,12 @@
   "required": true,
   "package": "com.fabian.kingsavatar.mixin",
   "compatibilityLevel": "JAVA_21",
+  "refmap": "kingsavatar.refmap.json",
   "mixins": [
     "SpellContainerSourceMixin"
+  ],
+  "client": [
+    "AbstractClientPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

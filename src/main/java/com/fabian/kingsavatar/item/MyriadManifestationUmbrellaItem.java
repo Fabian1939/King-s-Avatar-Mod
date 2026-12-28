@@ -6,13 +6,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
@@ -95,33 +93,10 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (isGunForm(stack)) {
-            return FirearmHelper.use(stack, level, player, hand, FirearmType.GATLING_GUN);
+            // Спуск/ADS/перезарядка формы Gatling Gun обрабатываются общей логикой TACZ-стиля.
+            return InteractionResultHolder.pass(stack);
         }
         return super.use(level, player, hand);
-    }
-
-    @Override
-    public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingUseTicks) {
-        if (isGunForm(stack)) {
-            FirearmHelper.onUseTick(level, entity, stack, remainingUseTicks, FirearmType.GATLING_GUN);
-        }
-    }
-
-    @Override
-    public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-        if (isGunForm(stack)) {
-            FirearmHelper.releaseUsing(stack, level, entity, timeLeft, FirearmType.GATLING_GUN);
-        }
-    }
-
-    @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return isGunForm(stack) ? FirearmHelper.MAX_USE_DURATION : super.getUseDuration(stack, entity);
-    }
-
-    @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return isGunForm(stack) ? UseAnim.BOW : super.getUseAnimation(stack);
     }
 
     @Override
@@ -131,12 +106,12 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
         tooltip.add(Component.translatable("item.kingsavatar.myriad_manifestation_umbrella.form", formName)
                 .withStyle(ChatFormatting.GRAY));
         if (form == GUN_FORM) {
+            tooltip.add(Component.translatable("item.kingsavatar.firearm.mag",
+                            FirearmHelper.getMag(stack), FirearmType.GATLING_GUN.capacity())
+                    .withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.translatable("item.kingsavatar.firearm.ammo",
                             FirearmType.GATLING_GUN.ammoName())
                     .withStyle(ChatFormatting.GRAY));
-            tooltip.add(Component.translatable("item.kingsavatar.firearm.charge_time",
-                            String.format("%.1f", FirearmType.GATLING_GUN.chargeTicks() / 20.0F))
-                    .withStyle(ChatFormatting.DARK_GRAY));
         } else if (form == MAGIC_STAFF_FORM) {
             tooltip.add(Component.translatable("item.kingsavatar.umbrella.magic_staff_hint")
                     .withStyle(ChatFormatting.AQUA));
