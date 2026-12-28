@@ -1,0 +1,104 @@
+{
+  "values": [
+    {
+      "id": "kingsavatar:arcane_bolt",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_blast",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_missile",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_explosion",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_barrage",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_beam",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_blink",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_evocation",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fireball",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_scorch",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_blast",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_breath",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_slash",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_meteor",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_storm",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_wall",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_hydra",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_shard",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frostbolt",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_nova",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_spikes",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_lance",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_shield",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_blizzard",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_elemental",
+      "required": false
+    }
+  ]
+}

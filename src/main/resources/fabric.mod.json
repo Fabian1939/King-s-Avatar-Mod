@@ -30,6 +30,9 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*",
-    "trinkets": ">=3.10"
+    "trinkets": ">=3.10",
+    "spell_engine": "*",
+    "spell_power": "*",
+    "runes": "*"
   }
 }

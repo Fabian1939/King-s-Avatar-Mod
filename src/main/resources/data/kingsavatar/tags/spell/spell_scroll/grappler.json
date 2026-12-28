@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "kingsavatar:frost_nova",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_spikes",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_shield",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_slash",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_blast",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_explosion",
+      "required": false
+    }
+  ]
+}

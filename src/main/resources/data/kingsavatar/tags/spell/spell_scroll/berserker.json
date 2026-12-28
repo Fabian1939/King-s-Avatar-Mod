@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "kingsavatar:fireball",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_scorch",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_blast",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_slash",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_breath",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_storm",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_blast",
+      "required": false
+    }
+  ]
+}

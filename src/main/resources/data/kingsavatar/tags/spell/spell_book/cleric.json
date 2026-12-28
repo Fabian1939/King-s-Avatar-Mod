@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "kingsavatar:arcane_bolt",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_blast",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_blink",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_evocation",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_shield",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_nova",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_wall",
+      "required": false
+    }
+  ]
+}

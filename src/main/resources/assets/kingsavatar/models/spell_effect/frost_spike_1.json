@@ -1,0 +1,67 @@
+{
+  "textures": {
+    "0": "kingsavatar:spell_effect/frost_spikes"
+  },
+  "elements": [
+{
+  "from": [6, 0, 6],
+  "to": [10, 16, 10],
+  "faces": {
+    "north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "east":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "south": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "west":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "up":    {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "down":  {"uv": [0, 0, 16, 16], "texture": "#0"}
+  }
+},
+{
+  "from": [4, 0, 6],
+  "to": [7, 10, 9],
+  "faces": {
+    "north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "east":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "south": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "west":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "up":    {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "down":  {"uv": [0, 0, 16, 16], "texture": "#0"}
+  }
+},
+{
+  "from": [9, 0, 7],
+  "to": [12, 11, 10],
+  "faces": {
+    "north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "east":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "south": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "west":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "up":    {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "down":  {"uv": [0, 0, 16, 16], "texture": "#0"}
+  }
+},
+{
+  "from": [7, 0, 3],
+  "to": [9, 9, 6],
+  "faces": {
+    "north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "east":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "south": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "west":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "up":    {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "down":  {"uv": [0, 0, 16, 16], "texture": "#0"}
+  }
+},
+{
+  "from": [7, 0, 10],
+  "to": [9, 9, 13],
+  "faces": {
+    "north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "east":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "south": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "west":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "up":    {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "down":  {"uv": [0, 0, 16, 16], "texture": "#0"}
+  }
+}
+  ]
+}

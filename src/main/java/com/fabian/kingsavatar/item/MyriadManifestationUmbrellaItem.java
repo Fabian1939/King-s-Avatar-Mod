@@ -16,6 +16,8 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
+import net.spell_engine.api.spell.SpellDataComponents;
+import net.spell_engine.api.spell.container.SpellContainers;
 
 import java.util.List;
 
@@ -24,11 +26,13 @@ import java.util.List;
  * Текущая форма хранится в custom_model_data (0 / отсутствует = закрытый зонт, 1..13 = формы),
  * благодаря чему иконка предмета переключается моделью.
  * В форме {@link UmbrellaForm#GATLING_GUN} ближний бой отключён и работает стрельба (как из лука, 4 тика).
+ * В форме {@link UmbrellaForm#MAGIC_STAFF} активируется магический контейнер Spell Engine (каст из экипированной книги).
  */
 public class MyriadManifestationUmbrellaItem extends SwordItem {
     /** Индекс режима закрытого зонта (стартовое состояние, как в креативном инвентаре). */
     public static final int CLOSED_FORM = UmbrellaForm.CLOSED.ordinal();
     private static final int GUN_FORM = UmbrellaForm.GATLING_GUN.ordinal();
+    private static final int MAGIC_STAFF_FORM = UmbrellaForm.MAGIC_STAFF.ordinal();
 
     public MyriadManifestationUmbrellaItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -51,7 +55,7 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
             stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(normalized));
         }
         if (stack.getItem() instanceof MyriadManifestationUmbrellaItem umbrella) {
-            umbrella.syncMeleeAttributes(stack, normalized == GUN_FORM);
+            umbrella.syncFormComponents(stack, normalized);
         }
     }
 
@@ -60,8 +64,14 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
         return getForm(stack) == GUN_FORM;
     }
 
-    /** Отключает атрибуты ближнего боя в режиме Gatling Gun и восстанавливает их в остальных формах. */
-    private void syncMeleeAttributes(ItemStack stack, boolean gunMode) {
+    /** Возвращает true, если зонт сейчас находится в магической форме Magic Staff. */
+    public static boolean isMagicStaffForm(ItemStack stack) {
+        return getForm(stack) == MAGIC_STAFF_FORM;
+    }
+
+    /** Синхронизирует атрибуты ближнего боя (отключены в Gatling Gun) и SpellContainer (активен в Magic Staff). */
+    private void syncFormComponents(ItemStack stack, int form) {
+        boolean gunMode = form == GUN_FORM;
         ItemAttributeModifiers current = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
         if (gunMode) {
             if (current != ItemAttributeModifiers.EMPTY) {
@@ -70,12 +80,21 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
         } else if (current != null) {
             stack.remove(DataComponents.ATTRIBUTE_MODIFIERS);
         }
+
+        boolean magicStaffMode = form == MAGIC_STAFF_FORM;
+        if (magicStaffMode) {
+            if (stack.get(SpellDataComponents.SPELL_CONTAINER) == null) {
+                stack.set(SpellDataComponents.SPELL_CONTAINER, SpellContainers.forMagicWeapon());
+            }
+        } else if (stack.get(SpellDataComponents.SPELL_CONTAINER) != null) {
+            stack.remove(SpellDataComponents.SPELL_CONTAINER);
+        }
     }
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         super.inventoryTick(stack, level, entity, slotId, isSelected);
-        syncMeleeAttributes(stack, isGunForm(stack));
+        syncFormComponents(stack, getForm(stack));
     }
 
     @Override
@@ -124,6 +143,9 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
             tooltip.add(Component.translatable("item.kingsavatar.firearm.charge_time",
                             String.format("%.1f", FirearmType.GATLING_GUN.chargeTicks() / 20.0F))
                     .withStyle(ChatFormatting.DARK_GRAY));
+        } else if (form == MAGIC_STAFF_FORM) {
+            tooltip.add(Component.translatable("item.kingsavatar.umbrella.magic_staff_hint")
+                    .withStyle(ChatFormatting.AQUA));
         }
         tooltip.add(Component.translatable("item.kingsavatar.myriad_manifestation_umbrella.hint")
                 .withStyle(ChatFormatting.DARK_GRAY));

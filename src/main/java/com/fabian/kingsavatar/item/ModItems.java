@@ -10,6 +10,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
+import net.spell_engine.api.spell.SpellDataComponents;
+import net.spell_engine.api.spell.container.SpellContainers;
 
 public final class ModItems {
     // Карта аккаунта Glory — первый тестовый предмет.
@@ -151,20 +153,20 @@ public final class ModItems {
     // Right Revolver (пистолетный патрон, зарядка 12 тиков — как Left Revolver)
     public static final Item WILDFIRE = firearm("wildfire", FirearmType.REVOLVER);
 
-    // --- Прочее оружие (пока ближний бой, характеристики железного меча) ---
+    // --- Прочее оружие ---
     // Dual Swords (один предмет — пара клинков)
     public static final Item DANCING_SHADOWS = ironMelee("dancing_shadows");
-    // Cane
-    public static final Item CURSE_OF_DESTRUCTION = ironMelee("curse_of_destruction");
-    // Sceptre
-    public static final Item DEATHS_HAND = ironMelee("deaths_hand");
-    public static final Item DEATHS_HAND_WINDWARD = ironMelee("deaths_hand_windward");
-    // Magic Staff
-    public static final Item RAVAGING_WIND = ironMelee("ravaging_wind");
-    public static final Item BLUE_RIVER_STAFF = ironMelee("blue_river_staff");
-    // Broom
-    public static final Item MORNING_DEW = ironMelee("morning_dew");
-    public static final Item STARDUST_EXTERMINATION = ironMelee("stardust_extermination");
+    // Cane (магическое оружие Призывателя — каст заклинаний Spell Engine)
+    public static final Item CURSE_OF_DESTRUCTION = magicWeapon("curse_of_destruction");
+    // Sceptre (магическое оружие Чернокнижника/Священника — каст заклинаний Spell Engine)
+    public static final Item DEATHS_HAND = magicWeapon("deaths_hand");
+    public static final Item DEATHS_HAND_WINDWARD = magicWeapon("deaths_hand_windward");
+    // Magic Staff (магические посохи — каст заклинаний Spell Engine)
+    public static final Item RAVAGING_WIND = magicWeapon("ravaging_wind");
+    public static final Item BLUE_RIVER_STAFF = magicWeapon("blue_river_staff");
+    // Broom (магическое оружие Ведьмы — каст заклинаний Spell Engine)
+    public static final Item MORNING_DEW = magicWeapon("morning_dew");
+    public static final Item STARDUST_EXTERMINATION = magicWeapon("stardust_extermination");
 
     // Зонт Lord Grim «Myriad Manifestation Umbrella» — 14 форм (включая закрытый зонт и Gatling Gun) в одном предмете.
     public static final Item MYRIAD_MANIFESTATION_UMBRELLA = register("myriad_manifestation_umbrella",
@@ -182,6 +184,13 @@ public final class ModItems {
     private static Item ironMelee(String name) {
         return register(name, new MeleeWeaponItem(Tiers.IRON, new Item.Properties()
                 .attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4F))));
+    }
+
+    /** Магическое оружие (характеристики железного меча + SpellContainer MAGIC для каста из книги Spell Engine). */
+    private static Item magicWeapon(String name) {
+        return register(name, new MeleeWeaponItem(Tiers.IRON, new Item.Properties()
+                .attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4F))
+                .component(SpellDataComponents.SPELL_CONTAINER, SpellContainers.forMagicWeapon())));
     }
 
     /** Огнестрельное оружие без ближнего боя (прочность как у железного оружия). */

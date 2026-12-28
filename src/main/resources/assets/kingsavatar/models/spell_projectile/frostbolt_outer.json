@@ -1,0 +1,19 @@
+{
+  "textures": {
+    "0": "kingsavatar:spell_projectile/frostbolt_outer"
+  },
+  "elements": [
+{
+  "from": [4, 4, 1],
+  "to": [12, 12, 15],
+  "faces": {
+    "north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "east":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "south": {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "west":  {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "up":    {"uv": [0, 0, 16, 16], "texture": "#0"},
+    "down":  {"uv": [0, 0, 16, 16], "texture": "#0"}
+  }
+}
+  ]
+}

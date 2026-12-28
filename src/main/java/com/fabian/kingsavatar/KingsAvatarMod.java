@@ -5,6 +5,7 @@ import com.fabian.kingsavatar.entity.ModEntities;
 import com.fabian.kingsavatar.item.FirearmHelper;
 import com.fabian.kingsavatar.item.ModCreativeTabs;
 import com.fabian.kingsavatar.item.ModItems;
+import com.fabian.kingsavatar.magic.effect.ModEffects;
 import com.fabian.kingsavatar.network.ModNetworking;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -21,6 +22,7 @@ public class KingsAvatarMod implements ModInitializer {
     public void onInitialize() {
         ModNetworking.init();
         ModEntities.init();
+        ModEffects.init();
         ModBlocks.init();
         ModItems.init();
         ModCreativeTabs.init();

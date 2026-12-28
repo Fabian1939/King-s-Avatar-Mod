@@ -2,6 +2,7 @@ package com.fabian.kingsavatar.item;
 
 import com.fabian.kingsavatar.KingsAvatarMod;
 import com.fabian.kingsavatar.block.ModBlocks;
+import com.fabian.kingsavatar.magic.KingsAvatarSpellBooks;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
@@ -88,6 +89,8 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.STARDUST_EXTERMINATION);
                     entries.accept(ModItems.MYRIAD_MANIFESTATION_UMBRELLA);
                     entries.accept(ModBlocks.MECHANICS_TABLE_ITEM);
+                    // Все 25 книг заклинаний Glory (24 класса + 1 бесклассовая).
+                    KingsAvatarSpellBooks.addCreativeBooks(entries);
                 });
 
         // Дублируем Стол механика в ванильную вкладку «Functional Blocks».

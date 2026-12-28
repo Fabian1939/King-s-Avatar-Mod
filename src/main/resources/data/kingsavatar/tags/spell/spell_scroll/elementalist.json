@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "kingsavatar:fireball",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frostbolt",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_bolt",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_blast",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_meteor",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:fire_storm",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_nova",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_lance",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:frost_blizzard",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_explosion",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_missile",
+      "required": false
+    },
+    {
+      "id": "kingsavatar:arcane_beam",
+      "required": false
+    }
+  ]
+}

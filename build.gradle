@@ -21,6 +21,13 @@ repositories {
         name = "Ladysnake Libs"
         url = "https://maven.ladysnake.org/releases"
     }
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
     // Loom добавляет maven в Minecraft и Fabric.
     // Сюда добавляйте репозитории только для сторонних модов-зависимостей.
 }
@@ -41,6 +48,12 @@ dependencies {
     modImplementation files("libs/trinkets-3.10.0.jar")
     modImplementation files("libs/cardinal-components-base-6.1.0.jar")
     modImplementation files("libs/cardinal-components-entity-6.1.0.jar")
+    modImplementation "maven.modrinth:spell-engine:${project.spell_engine_version}"
+    modImplementation "maven.modrinth:spell-power:${project.spell_power_version}"
+    modImplementation "maven.modrinth:runes:${project.runes_version}"
+    modImplementation "maven.modrinth:playeranimator:${project.player_animator_version}"
+    modImplementation "maven.modrinth:cloth-config:${project.cloth_config_version}"
+    modImplementation "maven.modrinth:tiny-config:${project.tiny_config_version}"
 }
 
 processResources {
