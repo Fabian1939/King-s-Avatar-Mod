@@ -87,6 +87,7 @@ public final class ModCreativeTabs {
                     entries.accept(ModItems.HAND_CANNON_AMMO);
                     entries.accept(ModItems.MORNING_DEW);
                     entries.accept(ModItems.STARDUST_EXTERMINATION);
+                    entries.accept(ModItems.CROSS);
                     entries.accept(ModItems.MYRIAD_MANIFESTATION_UMBRELLA);
                     entries.accept(ModBlocks.MECHANICS_TABLE_ITEM);
                     // Все 25 книг заклинаний Glory (24 класса + 1 бесклассовая).

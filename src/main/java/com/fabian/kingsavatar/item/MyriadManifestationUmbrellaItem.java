@@ -16,8 +16,6 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
-import net.spell_engine.api.spell.SpellDataComponents;
-import net.spell_engine.api.spell.container.SpellContainers;
 
 import java.util.List;
 
@@ -26,7 +24,8 @@ import java.util.List;
  * Текущая форма хранится в custom_model_data (0 / отсутствует = закрытый зонт, 1..13 = формы),
  * благодаря чему иконка предмета переключается моделью.
  * В форме {@link UmbrellaForm#GATLING_GUN} ближний бой отключён и работает стрельба (как из лука, 4 тика).
- * В форме {@link UmbrellaForm#MAGIC_STAFF} активируется магический контейнер Spell Engine (каст из экипированной книги).
+ * В форме {@link UmbrellaForm#MAGIC_STAFF} ближний бой также отключён (магическая форма). Каст заклинаний
+ * идёт из экипированной книги Spell Engine и не зависит от формы зонта (см. SpellContainerSourceMixin).
  */
 public class MyriadManifestationUmbrellaItem extends SwordItem {
     /** Индекс режима закрытого зонта (стартовое состояние, как в креативном инвентаре). */
@@ -69,25 +68,20 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
         return getForm(stack) == MAGIC_STAFF_FORM;
     }
 
-    /** Синхронизирует атрибуты ближнего боя (отключены в Gatling Gun) и SpellContainer (активен в Magic Staff). */
+    /**
+     * Синхронизирует атрибуты ближнего боя: они отключены в стрелковой форме Gatling Gun
+     * и в магической форме Magic Staff. SpellContainer больше не выдаётся — каст заклинаний
+     * обеспечивается экипированной книгой независимо от формы зонта.
+     */
     private void syncFormComponents(ItemStack stack, int form) {
-        boolean gunMode = form == GUN_FORM;
+        boolean noMelee = form == GUN_FORM || form == MAGIC_STAFF_FORM;
         ItemAttributeModifiers current = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
-        if (gunMode) {
+        if (noMelee) {
             if (current != ItemAttributeModifiers.EMPTY) {
                 stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
             }
         } else if (current != null) {
             stack.remove(DataComponents.ATTRIBUTE_MODIFIERS);
-        }
-
-        boolean magicStaffMode = form == MAGIC_STAFF_FORM;
-        if (magicStaffMode) {
-            if (stack.get(SpellDataComponents.SPELL_CONTAINER) == null) {
-                stack.set(SpellDataComponents.SPELL_CONTAINER, SpellContainers.forMagicWeapon());
-            }
-        } else if (stack.get(SpellDataComponents.SPELL_CONTAINER) != null) {
-            stack.remove(SpellDataComponents.SPELL_CONTAINER);
         }
     }
 

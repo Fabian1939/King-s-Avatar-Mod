@@ -61,6 +61,7 @@
   "item.kingsavatar.firearm.charge_time": "Полная зарядка: %s с",
   "item.kingsavatar.morning_dew": "Утренняя роса",
   "item.kingsavatar.stardust_extermination": "Звёздное истребление",
+  "item.kingsavatar.cross": "Крест",
   "item.kingsavatar.myriad_manifestation_umbrella": "Зонт тысячи превращений",
   "item.kingsavatar.myriad_manifestation_umbrella.form": "Форма: %s",
   "item.kingsavatar.myriad_manifestation_umbrella.hint": "Смена формы — клавишей (в управлении); настройка — на столе механика",
@@ -228,5 +229,6 @@
   "entity.kingsavatar.arcane_emitter": "Мистический излучатель",
   "entity.kingsavatar.fire_hydra": "Огненная гидра",
   "entity.kingsavatar.frost_elemental": "Морозный элементаль",
-  "item.kingsavatar.umbrella.magic_staff_hint": "Магический посох: применяет заклинания из экипированной книги"
+  "item.kingsavatar.umbrella.magic_staff_hint": "Магический посох: без ближней атаки; заклинания из экипированной книги",
+  "item.kingsavatar.magic_weapon.hint": "Магическое оружие: без ближней атаки. Заклинания из экипированной книги"
 }

@@ -2,7 +2,9 @@
   "required": true,
   "package": "com.fabian.kingsavatar.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "SpellContainerSourceMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

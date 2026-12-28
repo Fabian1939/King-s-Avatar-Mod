@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
  *     <li>12 3D-моделей и текстур магических снарядов/эффектов Spell Engine;</li>
  *     <li>3 текстуры призванных существ (Arcane Emitter, Fire Hydra, Frost Elemental);</li>
  *     <li>5 иконок статус-эффектов;</li>
- *     <li>теги магического оружия ({@code rpg_series:weapon_type/*}, {@code spell_engine:enchantable/spell_infinity});</li>
+ *     <li>тег применимости зачарования {@code spell_engine:enchantable/spell_infinity} для магического оружия;</li>
  *     <li>полная EN/RU локализация (с сохранением всех существующих ключей).</li>
  * </ul>
  */
@@ -607,35 +607,11 @@ public class MagicAssetsGenerator {
     }
 
     private static void generateWeaponTags() throws IOException {
-        Path staffTag = RES.resolve("data/rpg_series/tags/item/weapon_type/damage_staff.json");
-        Path wandTag = RES.resolve("data/rpg_series/tags/item/weapon_type/damage_wand.json");
-        Path infinityTag = DATA.resolve("tags/item/enchantable/spell_infinity.json");
-        Files.createDirectories(staffTag.getParent());
-        Files.createDirectories(wandTag.getParent());
+        // Магическое оружие больше не является оружием ближнего боя RPG Series, поэтому теги
+        // rpg_series:weapon_type/* не создаются. Единственный тег — применимость зачарования
+        // spell_engine:spell_infinity (ВАЖНО: неймспейс spell_engine, а не kingsavatar).
+        Path infinityTag = RES.resolve("data/spell_engine/tags/item/enchantable/spell_infinity.json");
         Files.createDirectories(infinityTag.getParent());
-
-        Files.writeString(staffTag, """
-                {
-                  "replace": false,
-                  "values": [
-                    "kingsavatar:ravaging_wind",
-                    "kingsavatar:blue_river_staff"
-                  ]
-                }
-                """, StandardCharsets.UTF_8);
-
-        Files.writeString(wandTag, """
-                {
-                  "replace": false,
-                  "values": [
-                    "kingsavatar:morning_dew",
-                    "kingsavatar:stardust_extermination",
-                    "kingsavatar:deaths_hand",
-                    "kingsavatar:deaths_hand_windward",
-                    "kingsavatar:curse_of_destruction"
-                  ]
-                }
-                """, StandardCharsets.UTF_8);
 
         Files.writeString(infinityTag, """
                 {
@@ -648,12 +624,13 @@ public class MagicAssetsGenerator {
                     "kingsavatar:deaths_hand",
                     "kingsavatar:deaths_hand_windward",
                     "kingsavatar:curse_of_destruction",
+                    "kingsavatar:cross",
                     "kingsavatar:myriad_manifestation_umbrella"
                   ]
                 }
                 """, StandardCharsets.UTF_8);
 
-        System.out.println("Generated rpg_series weapon type & spell_infinity item tags.");
+        System.out.println("Generated spell_engine:enchantable/spell_infinity item tag.");
     }
 
     private static void mergeTranslations(Path refLangDir) throws IOException {
@@ -744,9 +721,13 @@ public class MagicAssetsGenerator {
         en.put("entity.kingsavatar.frost_elemental", "Frost Elemental");
         ru.put("entity.kingsavatar.frost_elemental", "Морозный элементаль");
 
-        // 5. Подсказка формы Magic Staff у зонта
-        en.put("item.kingsavatar.umbrella.magic_staff_hint", "Magic Staff: casts spells from equipped Spell Book");
-        ru.put("item.kingsavatar.umbrella.magic_staff_hint", "Магический посох: применяет заклинания из экипированной книги");
+        // 5. Подсказки магического оружия и формы Magic Staff у зонта (каст из книги, без ближнего боя)
+        en.put("item.kingsavatar.umbrella.magic_staff_hint", "Magic Staff: no melee attack; spells come from the equipped Spell Book");
+        ru.put("item.kingsavatar.umbrella.magic_staff_hint", "Магический посох: без ближней атаки; заклинания из экипированной книги");
+        en.put("item.kingsavatar.magic_weapon.hint", "Magic weapon: no melee attack. Casts spells from the equipped Spell Book");
+        ru.put("item.kingsavatar.magic_weapon.hint", "Магическое оружие: без ближней атаки. Заклинания из экипированной книги");
+        en.put("item.kingsavatar.cross", "Cross");
+        ru.put("item.kingsavatar.cross", "Крест");
 
         Files.writeString(enPath, writeFlatJson(en), StandardCharsets.UTF_8);
         Files.writeString(ruPath, writeFlatJson(ru), StandardCharsets.UTF_8);

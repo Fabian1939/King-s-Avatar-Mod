@@ -61,6 +61,7 @@
   "item.kingsavatar.firearm.charge_time": "Full charge: %ss",
   "item.kingsavatar.morning_dew": "Morning Dew",
   "item.kingsavatar.stardust_extermination": "Stardust Extermination",
+  "item.kingsavatar.cross": "Cross",
   "item.kingsavatar.myriad_manifestation_umbrella": "Myriad Manifestation Umbrella",
   "item.kingsavatar.myriad_manifestation_umbrella.form": "Form: %s",
   "item.kingsavatar.myriad_manifestation_umbrella.hint": "Cycle forms with a key (Controls); configure at the Mechanic's Table",
@@ -228,5 +229,6 @@
   "entity.kingsavatar.arcane_emitter": "Arcane Emitter",
   "entity.kingsavatar.fire_hydra": "Fire Hydra",
   "entity.kingsavatar.frost_elemental": "Frost Elemental",
-  "item.kingsavatar.umbrella.magic_staff_hint": "Magic Staff: casts spells from equipped Spell Book"
+  "item.kingsavatar.umbrella.magic_staff_hint": "Magic Staff: no melee attack; spells come from the equipped Spell Book",
+  "item.kingsavatar.magic_weapon.hint": "Magic weapon: no melee attack. Casts spells from the equipped Spell Book"
 }
