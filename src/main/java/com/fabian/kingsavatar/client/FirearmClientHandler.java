@@ -3,13 +3,11 @@ package com.fabian.kingsavatar.client;
 import com.fabian.kingsavatar.item.FirearmHelper;
 import com.fabian.kingsavatar.item.FirearmType;
 import com.fabian.kingsavatar.network.ModNetworking;
-import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Клиентский ввод огнестрельного оружия в стиле TAC/TACZ: ЛКМ — спуск, ПКМ — ADS,
@@ -24,6 +22,8 @@ public final class FirearmClientHandler {
     private static float recoverPitch;
     private static float recoverYaw;
     private static int hitmarkerTicks;
+    private static int reloadTicksLeft;
+    private static int reloadTotalClient;
     private static boolean hitmarkerHeadshot;
 
     public static void init() {
@@ -61,6 +61,9 @@ public final class FirearmClientHandler {
         if (hitmarkerTicks > 0) {
             hitmarkerTicks--;
         }
+        if (reloadTicksLeft > 0) {
+            reloadTicksLeft--;
+        }
         // Постепенный возврат части отдачи.
         if (recoverPitch != 0 || recoverYaw != 0) {
             float sp = recoverPitch * 0.25F;
@@ -72,6 +75,9 @@ public final class FirearmClientHandler {
         }
 
         FirearmHelper.HeldGun gun = FirearmHelper.heldGun(player);
+        if (gun == null || FirearmHelper.getMag(gun.stack()) >= gun.type().capacity()) {
+            reloadTicksLeft = 0;
+        }
         float adsRate = gun != null ? 1.0F / Math.max(1, gun.type().stats().adsTimeTicks()) : 0.2F;
         adsProgress = Mth.clamp(adsProgress + (ads ? adsRate : -adsRate), 0, 1);
         if (gun != null) {
@@ -93,9 +99,10 @@ public final class FirearmClientHandler {
             return;
         }
 
-        long window = client.getWindow().getWindow();
-        boolean left = InputConstants.isKeyDown(window, GLFW.GLFW_MOUSE_BUTTON_LEFT);
-        boolean right = InputConstants.isKeyDown(window, GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+        // Спуск/ADS читаем через ванильные клавиши атаки/использования (ЛКМ/ПКМ по умолчанию):
+        // опрос мышиных кнопок через InputConstants.isKeyDown недопустим (GLFW invalid key).
+        boolean left = client.options.keyAttack.isDown();
+        boolean right = client.options.keyUse.isDown();
         if (left && !wasLeft) {
             ClientPlayNetworking.send(new ModNetworking.FireStartPayload());
         } else if (!left && wasLeft) {
@@ -110,6 +117,13 @@ public final class FirearmClientHandler {
 
         while (FirearmKeybinds.RELOAD.consumeClick()) {
             ClientPlayNetworking.send(new ModNetworking.ReloadPayload());
+            // Мгновенный отклик HUD: сервер подтвердит магазин сам, прогресс показываем сразу.
+            int mag = FirearmHelper.getMag(gun.stack());
+            if (mag < gun.type().capacity()) {
+                reloadTotalClient = mag > 0 ? gun.type().stats().reloadTacticalTicks()
+                        : gun.type().stats().reloadEmptyTicks();
+                reloadTicksLeft = reloadTotalClient;
+            }
         }
         while (FirearmKeybinds.SWITCH_MODE.consumeClick()) {
             ClientPlayNetworking.send(new ModNetworking.SwitchFireModePayload());
@@ -135,6 +149,14 @@ public final class FirearmClientHandler {
 
     public static float adsProgress() {
         return adsProgress;
+    }
+
+    public static int reloadTicksLeft() {
+        return reloadTicksLeft;
+    }
+
+    public static int reloadTotalClient() {
+        return reloadTotalClient;
     }
 
     public static int hitmarkerTicks() {

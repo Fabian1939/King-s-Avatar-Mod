@@ -3,6 +3,7 @@ package com.fabian.kingsavatar.item;
 import com.fabian.kingsavatar.entity.BulletEntity;
 import com.fabian.kingsavatar.network.ModNetworking;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -105,6 +106,16 @@ public final class FirearmHelper {
 
     public static void setMag(ItemStack stack, int value) {
         stack.set(ModDataComponents.MAG_AMMO, value);
+    }
+
+    /**
+     * Немедленно отправляет клиенту изменённый стак ствола (магазин/режим живут в компонентах):
+     * иначе HUD увидел бы новый магазин только после посторонней синхронизации инвентаря.
+     */
+    private static void syncHeld(ServerPlayer player, ItemStack stack) {
+        int slot = 36 + player.getInventory().selected;
+        player.connection.send(new ClientboundContainerSetSlotPacket(
+                player.inventoryMenu.containerId, player.inventoryMenu.incrementStateId(), slot, stack.copy()));
     }
 
     public static FireMode getMode(ItemStack stack, FirearmType type) {
@@ -235,6 +246,7 @@ public final class FirearmHelper {
             }
         }
         setMode(gun.stack(), next);
+        syncHeld(player, gun.stack());
         player.displayClientMessage(next.displayName(), true);
     }
 
@@ -286,10 +298,12 @@ public final class FirearmHelper {
         }
         if (player.hasInfiniteMaterials()) {
             setMag(gun.stack(), gun.type().capacity());
+            syncHeld(player, gun.stack());
             return;
         }
         int taken = consumeReserve(player, gun.type().ammoItem(), need);
         setMag(gun.stack(), mag + taken);
+        syncHeld(player, gun.stack());
     }
 
     /** Разброс в градусах: стойка + движение + ADS + bloom (как stance spread в TACZ). */
@@ -328,6 +342,7 @@ public final class FirearmHelper {
             st.burstLeft--;
         }
         setMag(gun.stack(), mag - 1);
+        syncHeld(player, gun.stack());
         st.cooldown = gun.type().fireDelayTicks();
         st.bloom = Math.min(gun.type().stats().bloomMax(), st.bloom + gun.type().stats().bloomPerShot());
 

@@ -238,5 +238,6 @@
   "fire_mode.kingsavatar.auto": "Auto",
   "fire_mode.kingsavatar.burst": "Burst",
   "key.kingsavatar.firearm.reload": "Reload",
-  "key.kingsavatar.firearm.switch_mode": "Switch Fire Mode"
+  "key.kingsavatar.firearm.switch_mode": "Switch Fire Mode",
+  "hud.kingsavatar.firearm.reloading": "Reloading..."
 }

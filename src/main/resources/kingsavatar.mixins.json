@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "kingsavatar.refmap.json",
   "mixins": [
-    "SpellContainerSourceMixin"
+    "SpellContainerSourceMixin",
+    "SpellBookClassGateMixin",
+    "SpellBindingOffersMixin"
   ],
   "client": [
     "AbstractClientPlayerMixin"

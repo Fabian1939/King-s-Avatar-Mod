@@ -238,5 +238,6 @@
   "fire_mode.kingsavatar.auto": "Авто",
   "fire_mode.kingsavatar.burst": "Очередь",
   "key.kingsavatar.firearm.reload": "Перезарядка",
-  "key.kingsavatar.firearm.switch_mode": "Сменить режим огня"
+  "key.kingsavatar.firearm.switch_mode": "Сменить режим огня",
+  "hud.kingsavatar.firearm.reloading": "Перезарядка..."
 }

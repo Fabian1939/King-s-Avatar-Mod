@@ -58,6 +58,20 @@ public final class FirearmHud {
         g.drawString(client.font, ammo, x - client.font.width(ammo), y, 0xFFFFFF, true);
         String modeStr = mode.getString();
         g.drawString(client.font, modeStr, x - client.font.width(modeStr), y - 10, 0xBBBBBB, true);
+
+        // Прогресс перезарядки (R): полоса + подпись, без необходимости что-то ещё нажимать.
+        int rl = FirearmClientHandler.reloadTicksLeft();
+        if (rl > 0) {
+            int total = Math.max(1, FirearmClientHandler.reloadTotalClient());
+            int bw = 40;
+            int bx = x - bw;
+            int by = y - 22;
+            g.fill(bx, by, bx + bw, by + 3, 0x66000000);
+            int done = Math.round((1.0F - rl / (float) total) * bw);
+            g.fill(bx, by, bx + done, by + 3, 0xFFE8C15A);
+            Component rlTxt = Component.translatable("hud.kingsavatar.firearm.reloading");
+            g.drawString(client.font, rlTxt, x - client.font.width(rlTxt), by - 10, 0xE8C15A, true);
+        }
     }
 
     private FirearmHud() {}

@@ -1,6 +1,7 @@
 package com.fabian.kingsavatar.magic;
 
 import com.fabian.kingsavatar.KingsAvatarMod;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -8,9 +9,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.spell_engine.api.spell.Spell;
 import net.spell_engine.api.spell.SpellDataComponents;
 import net.spell_engine.api.spell.container.SpellContainer;
+import net.spell_engine.api.spell.container.SpellContainerHelper;
 import net.spell_engine.api.spell.container.SpellContainerTemplates;
+import net.spell_engine.api.spell.registry.SpellRegistry;
 import net.spell_engine.item.UniversalSpellBookItem;
 
 /**
@@ -61,6 +66,41 @@ public final class KingsAvatarSpellBooks {
         String translationKey = UniversalSpellBookItem.translationKeyForPool(poolId);
         stack.set(DataComponents.ITEM_NAME, Component.translatable(translationKey));
         return stack;
+    }
+
+    /** Префикс пула классовой книги заклинаний. */
+    public static final String BOOK_POOL_PREFIX = "kingsavatar:spell_book/";
+    /** Класс бесклассовой книги: принимает любые заклинания. */
+    public static final String UNSPECIALIZED = "unspecialized";
+
+    /**
+     * Пул классовой книги в стеке, либо null, если стек не книга Glory
+     * или это бесклассовая книга (ей можно любые заклинания).
+     */
+    public static String classBookPool(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return null;
+        }
+        SpellContainer container = SpellContainerHelper.containerFromItemStack(stack);
+        if (container == null) {
+            return null;
+        }
+        String pool = container.pool();
+        if (pool == null || !pool.startsWith(BOOK_POOL_PREFIX)) {
+            return null;
+        }
+        String gloryClass = pool.substring(BOOK_POOL_PREFIX.length());
+        return gloryClass.equals(UNSPECIALIZED) ? null : pool;
+    }
+
+    /** Разрешено ли заклинание классовому пулу книги (тег {@code spell_book/<class>}). */
+    public static boolean allowsSpell(Level level, String pool, ResourceLocation spellId) {
+        for (Holder<Spell> holder : SpellRegistry.entries(level, pool)) {
+            if (holder.is(spellId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Добавляет все 25 книг заклинаний Glory (24 класса + 1 бесклассовая) во вкладку креатива. */
