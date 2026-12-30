@@ -1,6 +1,7 @@
 package com.fabian.kingsavatar.client;
 
 import com.fabian.kingsavatar.client.MechanicsTableScreen;
+import com.fabian.kingsavatar.client.anim.GloryPlayerAnimations;
 import com.fabian.kingsavatar.item.MyriadManifestationUmbrellaItem;
 import com.fabian.kingsavatar.item.UmbrellaForm;
 import com.fabian.kingsavatar.network.ModNetworking;
@@ -45,6 +46,8 @@ public final class UmbrellaClientHandler {
             int next = UmbrellaConfig.nextForm(current);
             if (next != current) {
                 ClientPlayNetworking.send(new ModNetworking.SetUmbrellaFormPayload(next));
+                GloryPlayerAnimations.play(player, "umbrella_" + UmbrellaForm.byIndex(next).id(),
+                        GloryPlayerAnimations.PRIORITY_UMBRELLA, 4);
                 current = next;
             }
         }
@@ -58,6 +61,8 @@ public final class UmbrellaClientHandler {
             if (form >= 0 && form < UmbrellaForm.count()
                     && down && !was && !UmbrellaConfig.isDisabled(form) && form != current) {
                 ClientPlayNetworking.send(new ModNetworking.SetUmbrellaFormPayload(form));
+                GloryPlayerAnimations.play(player, "umbrella_" + UmbrellaForm.byIndex(form).id(),
+                        GloryPlayerAnimations.PRIORITY_UMBRELLA, 4);
                 current = form;
             }
             UmbrellaConfig.setDown(form, down);

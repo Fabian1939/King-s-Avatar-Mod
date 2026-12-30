@@ -1,5 +1,6 @@
 package com.fabian.kingsavatar.client;
 
+import com.fabian.kingsavatar.client.anim.GloryPlayerAnimations;
 import com.fabian.kingsavatar.item.FirearmHelper;
 import com.fabian.kingsavatar.item.FirearmType;
 import com.fabian.kingsavatar.network.ModNetworking;
@@ -105,18 +106,25 @@ public final class FirearmClientHandler {
         boolean right = client.options.keyUse.isDown();
         if (left && !wasLeft) {
             ClientPlayNetworking.send(new ModNetworking.FireStartPayload());
+            GloryPlayerAnimations.play(player, "firearm_fire", GloryPlayerAnimations.PRIORITY_FIREARM, 2);
         } else if (!left && wasLeft) {
             ClientPlayNetworking.send(new ModNetworking.FireStopPayload());
         }
         if (right != wasRight) {
             ads = right;
             ClientPlayNetworking.send(new ModNetworking.AdsPayload(right));
+            if (right) {
+                GloryPlayerAnimations.play(player, "firearm_ads", GloryPlayerAnimations.PRIORITY_ADS, 4);
+            } else {
+                GloryPlayerAnimations.stop(player, GloryPlayerAnimations.PRIORITY_ADS);
+            }
         }
         wasLeft = left;
         wasRight = right;
 
         while (FirearmKeybinds.RELOAD.consumeClick()) {
             ClientPlayNetworking.send(new ModNetworking.ReloadPayload());
+            GloryPlayerAnimations.play(player, "firearm_reload", GloryPlayerAnimations.PRIORITY_FIREARM, 3);
             // Мгновенный отклик HUD: сервер подтвердит магазин сам, прогресс показываем сразу.
             int mag = FirearmHelper.getMag(gun.stack());
             if (mag < gun.type().capacity()) {

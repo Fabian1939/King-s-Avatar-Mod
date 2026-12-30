@@ -9,7 +9,8 @@
     "SpellBindingOffersMixin"
   ],
   "client": [
-    "AbstractClientPlayerMixin"
+    "AbstractClientPlayerMixin",
+    "FirearmItemGeoMixin"
   ],
   "injectors": {
     "defaultRequire": 1

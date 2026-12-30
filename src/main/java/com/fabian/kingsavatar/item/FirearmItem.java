@@ -9,7 +9,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
+import com.fabian.kingsavatar.client.FirearmClientHandler;
+import software.bernie.geckolib.animatable.GeoAnimatable;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
@@ -18,14 +27,39 @@ import java.util.List;
  * Стрельба в стиле TAC/TACZ: ЛКМ — спуск, ПКМ — прицеливание, R — перезарядка,
  * B — режим огня. Ближний бой и добыча блоков стволом отключены.
  */
-public class FirearmItem extends Item {
+public class FirearmItem extends Item implements GeoAnimatable {
     public static final int DEFAULT_DURABILITY = 250;
 
     private final FirearmType type;
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public FirearmItem(FirearmType type, Properties properties) {
         super(properties);
         this.type = type;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar registrar) {
+        registrar.add(new AnimationController<>(this, "handle", 4, state -> {
+            if (FirearmClientHandler.reloadTicksLeft() > 0) {
+                return state.setAndContinue(RawAnimation.begin().thenPlay("reload"));
+            }
+            if (FirearmClientHandler.isAds()) {
+                return state.setAndContinue(RawAnimation.begin().thenLoop("ads"));
+            }
+            return state.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+
+    @Override
+    public double getTick(Object object) {
+        Minecraft client = Minecraft.getInstance();
+        return client.level != null ? client.level.getGameTime() : 0;
     }
 
     public FirearmType getType() {

@@ -9,7 +9,7 @@ import net.spell_engine.entity.SummonedEntity;
  * Поведение (автоматический выбор враждебных целей, залпы {@code kingsavatar:fireball}, время жизни)
  * задаётся JSON-конфигурацией {@code behaviour} через Spell Engine.
  */
-public class FireHydraEntity extends SummonedEntity {
+public class FireHydraEntity extends GlorySummonedEntity {
     public FireHydraEntity(EntityType<? extends SummonedEntity> entityType, Level level) {
         super(entityType, level);
     }

@@ -33,6 +33,8 @@
     "trinkets": ">=3.10",
     "spell_engine": "*",
     "spell_power": "*",
-    "runes": "*"
+    "runes": "*",
+    "playeranimator": ">=2.0",
+    "geckolib": ">=4.7"
   }
 }
