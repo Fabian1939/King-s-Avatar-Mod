@@ -1,0 +1,1543 @@
+{
+ "pack": "Glory Anim",
+ "namespace": "glorygeo",
+ "minecraft": "Java 1.21.1 (Fabric) · GeckoLib 4.7.x",
+ "models": [
+  {
+   "id": "hood_of_sins",
+   "title": "Hood of Sins",
+   "title_ru": "Капюшон грехов",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/hood_of_sins.geo.json",
+   "texture": "assets/glorygeo/textures/item/hood_of_sins.png",
+   "cubes": 20,
+   "tex_size": [
+    192,
+    192
+   ],
+   "animations": "assets/glorygeo/animations/item/hood_of_sins.animation.json"
+  },
+  {
+   "id": "endless_sorrows",
+   "title": "Endless Sorrows",
+   "title_ru": "Бесконечные скорби",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/endless_sorrows.geo.json",
+   "texture": "assets/glorygeo/textures/item/endless_sorrows.png",
+   "cubes": 19,
+   "tex_size": [
+    160,
+    160
+   ],
+   "animations": "assets/glorygeo/animations/item/endless_sorrows.animation.json"
+  },
+  {
+   "id": "soulful_short_boots",
+   "title": "Soulful Short Boots",
+   "title_ru": "Короткие сапоги души",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/soulful_short_boots.geo.json",
+   "texture": "assets/glorygeo/textures/item/soulful_short_boots.png",
+   "cubes": 26,
+   "tex_size": [
+    144,
+    144
+   ],
+   "animations": "assets/glorygeo/animations/item/soulful_short_boots.animation.json"
+  },
+  {
+   "id": "ghost_spirit_armor",
+   "title": "Ghost Spirit Armor",
+   "title_ru": "Доспех духа-призрака",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/ghost_spirit_armor.geo.json",
+   "texture": "assets/glorygeo/textures/item/ghost_spirit_armor.png",
+   "cubes": 24,
+   "tex_size": [
+    160,
+    160
+   ],
+   "animations": "assets/glorygeo/animations/item/ghost_spirit_armor.animation.json"
+  },
+  {
+   "id": "folding_cloud_boots",
+   "title": "Folding Cloud Boots",
+   "title_ru": "Сапоги складывающихся облаков",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/folding_cloud_boots.geo.json",
+   "texture": "assets/glorygeo/textures/item/folding_cloud_boots.png",
+   "cubes": 28,
+   "tex_size": [
+    160,
+    160
+   ],
+   "animations": "assets/glorygeo/animations/item/folding_cloud_boots.animation.json"
+  },
+  {
+   "id": "continuous_thunder",
+   "title": "Continuous Thunder",
+   "title_ru": "Непрерывный гром",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/continuous_thunder.geo.json",
+   "texture": "assets/glorygeo/textures/item/continuous_thunder.png",
+   "cubes": 18,
+   "tex_size": [
+    128,
+    128
+   ],
+   "animations": "assets/glorygeo/animations/item/continuous_thunder.animation.json"
+  },
+  {
+   "id": "dust_dawn",
+   "title": "Dust Dawn",
+   "title_ru": "Пыльный рассвет",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/dust_dawn.geo.json",
+   "texture": "assets/glorygeo/textures/item/dust_dawn.png",
+   "cubes": 20,
+   "tex_size": [
+    144,
+    144
+   ],
+   "animations": "assets/glorygeo/animations/item/dust_dawn.animation.json"
+  },
+  {
+   "id": "shattered_divinity",
+   "title": "Shattered Divinity",
+   "title_ru": "Расколотое божество",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/shattered_divinity.geo.json",
+   "texture": "assets/glorygeo/textures/item/shattered_divinity.png",
+   "cubes": 10,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/shattered_divinity.animation.json"
+  },
+  {
+   "id": "hurricane_ring",
+   "title": "Hurricane Ring",
+   "title_ru": "Кольцо урагана",
+   "project": "happy-silver-gear",
+   "kind": "item",
+   "category": "armor",
+   "geo": "assets/glorygeo/geo/item/hurricane_ring.geo.json",
+   "texture": "assets/glorygeo/textures/item/hurricane_ring.png",
+   "cubes": 17,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/hurricane_ring.animation.json"
+  },
+  {
+   "id": "wall_of_sigh",
+   "title": "Wall of Sigh",
+   "title_ru": "Стена вздохов",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "shield",
+   "geo": "assets/glorygeo/geo/item/wall_of_sigh.geo.json",
+   "texture": "assets/glorygeo/textures/item/wall_of_sigh.png",
+   "cubes": 13,
+   "tex_size": [
+    160,
+    160
+   ],
+   "animations": "assets/glorygeo/animations/item/wall_of_sigh.animation.json"
+  },
+  {
+   "id": "burial_blossoms",
+   "title": "Burial Blossoms",
+   "title_ru": "Погребальные цветы",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "greatsword",
+   "geo": "assets/glorygeo/geo/item/burial_blossoms.geo.json",
+   "texture": "assets/glorygeo/textures/item/burial_blossoms.png",
+   "cubes": 15,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/burial_blossoms.animation.json"
+  },
+  {
+   "id": "dancing_fire_flowing_flame",
+   "title": "Dancing Fire Flowing Flame",
+   "title_ru": "Танцующий огонь, текущее пламя",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "spear",
+   "geo": "assets/glorygeo/geo/item/dancing_fire_flowing_flame.geo.json",
+   "texture": "assets/glorygeo/textures/item/dancing_fire_flowing_flame.png",
+   "cubes": 23,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/dancing_fire_flowing_flame.animation.json"
+  },
+  {
+   "id": "mirrored_moon",
+   "title": "Mirrored Moon",
+   "title_ru": "Зеркальная луна",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "fist",
+   "geo": "assets/glorygeo/geo/item/mirrored_moon.geo.json",
+   "texture": "assets/glorygeo/textures/item/mirrored_moon.png",
+   "cubes": 17,
+   "tex_size": [
+    128,
+    128
+   ],
+   "animations": "assets/glorygeo/animations/item/mirrored_moon.animation.json"
+  },
+  {
+   "id": "sixteen_leaves",
+   "title": "Sixteen Leaves",
+   "title_ru": "Шестнадцать листьев",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/sixteen_leaves.geo.json",
+   "texture": "assets/glorygeo/textures/item/sixteen_leaves.png",
+   "cubes": 8,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/sixteen_leaves.animation.json"
+  },
+  {
+   "id": "ghost_killer_seal",
+   "title": "Ghost Killer Seal",
+   "title_ru": "Печать убийцы духов",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/ghost_killer_seal.geo.json",
+   "texture": "assets/glorygeo/textures/item/ghost_killer_seal.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/ghost_killer_seal.animation.json"
+  },
+  {
+   "id": "divine_chain",
+   "title": "Divine Chain",
+   "title_ru": "Божественная цепь",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/divine_chain.geo.json",
+   "texture": "assets/glorygeo/textures/item/divine_chain.png",
+   "cubes": 15,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/divine_chain.animation.json"
+  },
+  {
+   "id": "death_savvy",
+   "title": "Death Savvy",
+   "title_ru": "Смертельный расчёт",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "scythe",
+   "geo": "assets/glorygeo/geo/item/death_savvy.geo.json",
+   "texture": "assets/glorygeo/textures/item/death_savvy.png",
+   "cubes": 19,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/death_savvy.animation.json"
+  },
+  {
+   "id": "silent_roar",
+   "title": "Silent Roar",
+   "title_ru": "Безмолвный рёв",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "dagger",
+   "geo": "assets/glorygeo/geo/item/silent_roar.geo.json",
+   "texture": "assets/glorygeo/textures/item/silent_roar.png",
+   "cubes": 9,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/silent_roar.animation.json"
+  },
+  {
+   "id": "flying_drops_tonfa",
+   "title": "Flying Drops' Tonfa",
+   "title_ru": "Тонфа (Flying Drops)",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "fist",
+   "geo": "assets/glorygeo/geo/item/flying_drops_tonfa.geo.json",
+   "texture": "assets/glorygeo/textures/item/flying_drops_tonfa.png",
+   "cubes": 12,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/flying_drops_tonfa.animation.json"
+  },
+  {
+   "id": "blood_vanishing_soul",
+   "title": "Blood Vanishing Soul",
+   "title_ru": "Кровь исчезающей души",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "fist",
+   "geo": "assets/glorygeo/geo/item/blood_vanishing_soul.geo.json",
+   "texture": "assets/glorygeo/textures/item/blood_vanishing_soul.png",
+   "cubes": 20,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/blood_vanishing_soul.animation.json"
+  },
+  {
+   "id": "white_lightsaber",
+   "title": "White Lightsaber",
+   "title_ru": "Белый световой клинок",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/white_lightsaber.geo.json",
+   "texture": "assets/glorygeo/textures/item/white_lightsaber.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/white_lightsaber.animation.json"
+  },
+  {
+   "id": "ice_rain",
+   "title": "Ice Rain",
+   "title_ru": "Ледяной дождь",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/ice_rain.geo.json",
+   "texture": "assets/glorygeo/textures/item/ice_rain.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/ice_rain.animation.json"
+  },
+  {
+   "id": "aqua_lightning",
+   "title": "Aqua Lightning",
+   "title_ru": "Аква-молния",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/aqua_lightning.geo.json",
+   "texture": "assets/glorygeo/textures/item/aqua_lightning.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/aqua_lightning.animation.json"
+  },
+  {
+   "id": "lingering_ice",
+   "title": "Lingering Ice",
+   "title_ru": "Застывший лёд",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/lingering_ice.geo.json",
+   "texture": "assets/glorygeo/textures/item/lingering_ice.png",
+   "cubes": 11,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/lingering_ice.animation.json"
+  },
+  {
+   "id": "chasing_spirits",
+   "title": "Chasing Spirits",
+   "title_ru": "Погоня за духами",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/chasing_spirits.geo.json",
+   "texture": "assets/glorygeo/textures/item/chasing_spirits.png",
+   "cubes": 10,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/chasing_spirits.animation.json"
+  },
+  {
+   "id": "snow_stripe",
+   "title": "Snow Stripe",
+   "title_ru": "Снежный штрих",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/snow_stripe.geo.json",
+   "texture": "assets/glorygeo/textures/item/snow_stripe.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/snow_stripe.animation.json"
+  },
+  {
+   "id": "four_heavenly_wheels",
+   "title": "Four Heavenly Wheels",
+   "title_ru": "Четыре небесных колеса",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/four_heavenly_wheels.geo.json",
+   "texture": "assets/glorygeo/textures/item/four_heavenly_wheels.png",
+   "cubes": 15,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/four_heavenly_wheels.animation.json"
+  },
+  {
+   "id": "heavenly_crimson_lotus",
+   "title": "Heavenly Crimson Lotus",
+   "title_ru": "Небесный багровый лотос",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/heavenly_crimson_lotus.geo.json",
+   "texture": "assets/glorygeo/textures/item/heavenly_crimson_lotus.png",
+   "cubes": 16,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/heavenly_crimson_lotus.animation.json"
+  },
+  {
+   "id": "holy_contract",
+   "title": "Holy Contract",
+   "title_ru": "Святой договор",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/holy_contract.geo.json",
+   "texture": "assets/glorygeo/textures/item/holy_contract.png",
+   "cubes": 11,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/holy_contract.animation.json"
+  },
+  {
+   "id": "angels_wings",
+   "title": "Angel's Wings",
+   "title_ru": "Крылья ангела",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/angels_wings.geo.json",
+   "texture": "assets/glorygeo/textures/item/angels_wings.png",
+   "cubes": 15,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/angels_wings.animation.json"
+  },
+  {
+   "id": "backlight_cross",
+   "title": "Backlight Cross",
+   "title_ru": "Крест контрсвета",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/backlight_cross.geo.json",
+   "texture": "assets/glorygeo/textures/item/backlight_cross.png",
+   "cubes": 13,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/backlight_cross.animation.json"
+  },
+  {
+   "id": "deaths_hand",
+   "title": "Death's Hand",
+   "title_ru": "Длань смерти",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/deaths_hand.geo.json",
+   "texture": "assets/glorygeo/textures/item/deaths_hand.png",
+   "cubes": 17,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/deaths_hand.animation.json"
+  },
+  {
+   "id": "devouring_sun",
+   "title": "Devouring Sun",
+   "title_ru": "Пожирающее солнце",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "cannon",
+   "geo": "assets/glorygeo/geo/item/devouring_sun.geo.json",
+   "texture": "assets/glorygeo/textures/item/devouring_sun.png",
+   "cubes": 14,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/devouring_sun.animation.json"
+  },
+  {
+   "id": "myriad_manifestation_umbrella",
+   "title": "Myriad Manifestation Umbrella",
+   "title_ru": "Зонт тысячи проявлений",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "umbrella",
+   "geo": "assets/glorygeo/geo/item/myriad_manifestation_umbrella.geo.json",
+   "texture": "assets/glorygeo/textures/item/myriad_manifestation_umbrella.png",
+   "cubes": 16,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/myriad_manifestation_umbrella.animation.json"
+  },
+  {
+   "id": "dancing_shadows",
+   "title": "Dancing Shadows",
+   "title_ru": "Танцующие тени",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "dual",
+   "geo": "assets/glorygeo/geo/item/dancing_shadows.geo.json",
+   "texture": "assets/glorygeo/textures/item/dancing_shadows.png",
+   "cubes": 22,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/dancing_shadows.animation.json"
+  },
+  {
+   "id": "silver_of_life",
+   "title": "Silver of Life",
+   "title_ru": "Серебро жизни",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "shield",
+   "geo": "assets/glorygeo/geo/item/silver_of_life.geo.json",
+   "texture": "assets/glorygeo/textures/item/silver_of_life.png",
+   "cubes": 11,
+   "tex_size": [
+    144,
+    144
+   ],
+   "animations": "assets/glorygeo/animations/item/silver_of_life.animation.json"
+  },
+  {
+   "id": "flame_shadow",
+   "title": "Flame Shadow",
+   "title_ru": "Тень пламени",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "greatsword",
+   "geo": "assets/glorygeo/geo/item/flame_shadow.geo.json",
+   "texture": "assets/glorygeo/textures/item/flame_shadow.png",
+   "cubes": 13,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/flame_shadow.animation.json"
+  },
+  {
+   "id": "rushing_thunder_sword",
+   "title": "Rushing Thunder Sword",
+   "title_ru": "Меч грянувшего грома",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "greatsword",
+   "geo": "assets/glorygeo/geo/item/rushing_thunder_sword.geo.json",
+   "texture": "assets/glorygeo/textures/item/rushing_thunder_sword.png",
+   "cubes": 11,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/rushing_thunder_sword.animation.json"
+  },
+  {
+   "id": "hunting_seeker",
+   "title": "Hunting Seeker",
+   "title_ru": "Охотник-ищейка",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "pistol",
+   "geo": "assets/glorygeo/geo/item/hunting_seeker.geo.json",
+   "texture": "assets/glorygeo/textures/item/hunting_seeker.png",
+   "cubes": 9,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/hunting_seeker.animation.json"
+  },
+  {
+   "id": "bright_blossoms_pistol",
+   "title": "Bright Blossoms' Auto Pistol",
+   "title_ru": "Пистолет Bright Blossoms",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "pistol",
+   "geo": "assets/glorygeo/geo/item/bright_blossoms_pistol.geo.json",
+   "texture": "assets/glorygeo/textures/item/bright_blossoms_pistol.png",
+   "cubes": 8,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/bright_blossoms_pistol.animation.json"
+  },
+  {
+   "id": "drifting",
+   "title": "Drifting",
+   "title_ru": "Дрейф",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "rifle",
+   "geo": "assets/glorygeo/geo/item/drifting.geo.json",
+   "texture": "assets/glorygeo/textures/item/drifting.png",
+   "cubes": 11,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/drifting.animation.json"
+  },
+  {
+   "id": "flashing_shadow",
+   "title": "Flashing Shadow",
+   "title_ru": "Мелькающая тень",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "rifle",
+   "geo": "assets/glorygeo/geo/item/flashing_shadow.geo.json",
+   "texture": "assets/glorygeo/textures/item/flashing_shadow.png",
+   "cubes": 13,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/flashing_shadow.animation.json"
+  },
+  {
+   "id": "shattered_frost",
+   "title": "Shattered Frost",
+   "title_ru": "Расколотый иней",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "pistol",
+   "geo": "assets/glorygeo/geo/item/shattered_frost.geo.json",
+   "texture": "assets/glorygeo/textures/item/shattered_frost.png",
+   "cubes": 10,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/shattered_frost.animation.json"
+  },
+  {
+   "id": "wildfire",
+   "title": "Wildfire",
+   "title_ru": "Дикое пламя",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "pistol",
+   "geo": "assets/glorygeo/geo/item/wildfire.geo.json",
+   "texture": "assets/glorygeo/textures/item/wildfire.png",
+   "cubes": 10,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/wildfire.animation.json"
+  },
+  {
+   "id": "evil_annihilation",
+   "title": "Evil Annihilation",
+   "title_ru": "Погибель зла",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "spear",
+   "geo": "assets/glorygeo/geo/item/evil_annihilation.geo.json",
+   "texture": "assets/glorygeo/textures/item/evil_annihilation.png",
+   "cubes": 15,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/evil_annihilation.animation.json"
+  },
+  {
+   "id": "curse_of_destruction",
+   "title": "Curse of Destruction",
+   "title_ru": "Проклятие разрушения",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/curse_of_destruction.geo.json",
+   "texture": "assets/glorygeo/textures/item/curse_of_destruction.png",
+   "cubes": 13,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/curse_of_destruction.animation.json"
+  },
+  {
+   "id": "ravaging_wind",
+   "title": "Ravaging Wind",
+   "title_ru": "Разрушающий ветер",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/ravaging_wind.geo.json",
+   "texture": "assets/glorygeo/textures/item/ravaging_wind.png",
+   "cubes": 12,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/ravaging_wind.animation.json"
+  },
+  {
+   "id": "morning_dew",
+   "title": "Morning Dew",
+   "title_ru": "Утренняя роса",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/morning_dew.geo.json",
+   "texture": "assets/glorygeo/textures/item/morning_dew.png",
+   "cubes": 10,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/morning_dew.animation.json"
+  },
+  {
+   "id": "stardust_extermination",
+   "title": "Stardust Extermination",
+   "title_ru": "Истребление звёздной пыли",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/stardust_extermination.geo.json",
+   "texture": "assets/glorygeo/textures/item/stardust_extermination.png",
+   "cubes": 10,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/stardust_extermination.animation.json"
+  },
+  {
+   "id": "sixteen_nights",
+   "title": "Sixteen Nights",
+   "title_ru": "Шестнадцать ночей",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/sixteen_nights.geo.json",
+   "texture": "assets/glorygeo/textures/item/sixteen_nights.png",
+   "cubes": 10,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/sixteen_nights.animation.json"
+  },
+  {
+   "id": "flame_fists",
+   "title": "Flame Fists",
+   "title_ru": "Пламенные кулаки",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "fist",
+   "geo": "assets/glorygeo/geo/item/flame_fists.geo.json",
+   "texture": "assets/glorygeo/textures/item/flame_fists.png",
+   "cubes": 19,
+   "tex_size": [
+    128,
+    128
+   ],
+   "animations": "assets/glorygeo/animations/item/flame_fists.animation.json"
+  },
+  {
+   "id": "night_beyond_borders",
+   "title": "Night Beyond Borders",
+   "title_ru": "Ночь за границами",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "fist",
+   "geo": "assets/glorygeo/geo/item/night_beyond_borders.geo.json",
+   "texture": "assets/glorygeo/textures/item/night_beyond_borders.png",
+   "cubes": 22,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/night_beyond_borders.animation.json"
+  },
+  {
+   "id": "mmu_claw",
+   "title": "Umbrella · Claw Form",
+   "title_ru": "Зонт — форма «Коготь»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "fist",
+   "geo": "assets/glorygeo/geo/item/mmu_claw.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_claw.png",
+   "cubes": 23,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_claw.animation.json"
+  },
+  {
+   "id": "mmu_tonfa",
+   "title": "Umbrella · Tonfa Form",
+   "title_ru": "Зонт — форма «Тонфа»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "fist",
+   "geo": "assets/glorygeo/geo/item/mmu_tonfa.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_tonfa.png",
+   "cubes": 11,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_tonfa.animation.json"
+  },
+  {
+   "id": "mmu_gatling_gun",
+   "title": "Umbrella · Gatling Gun Form",
+   "title_ru": "Зонт — форма «Гатлинг»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/mmu_gatling_gun.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_gatling_gun.png",
+   "cubes": 15,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_gatling_gun.animation.json"
+  },
+  {
+   "id": "mmu_magic_staff",
+   "title": "Umbrella · Magic Staff Form",
+   "title_ru": "Зонт — форма «Посох»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "staff",
+   "geo": "assets/glorygeo/geo/item/mmu_magic_staff.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_magic_staff.png",
+   "cubes": 16,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_magic_staff.animation.json"
+  },
+  {
+   "id": "mmu_battle_lance",
+   "title": "Umbrella · Battle Lance Form",
+   "title_ru": "Зонт — форма «Копьё»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "spear",
+   "geo": "assets/glorygeo/geo/item/mmu_battle_lance.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_battle_lance.png",
+   "cubes": 15,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_battle_lance.animation.json"
+  },
+  {
+   "id": "mmu_ninjato",
+   "title": "Umbrella · Ninjato Form",
+   "title_ru": "Зонт — форма «Ниндзято»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/mmu_ninjato.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_ninjato.png",
+   "cubes": 10,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_ninjato.animation.json"
+  },
+  {
+   "id": "mmu_dual_swords",
+   "title": "Umbrella · Dual Swords Form",
+   "title_ru": "Зонт — форма «Парные клинки»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "dual",
+   "geo": "assets/glorygeo/geo/item/mmu_dual_swords.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_dual_swords.png",
+   "cubes": 20,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_dual_swords.animation.json"
+  },
+  {
+   "id": "mmu_war_scythe",
+   "title": "Umbrella · War Scythe Form",
+   "title_ru": "Зонт — форма «Боевая коса»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/mmu_war_scythe.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_war_scythe.png",
+   "cubes": 17,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_war_scythe.animation.json"
+  },
+  {
+   "id": "mmu_shield",
+   "title": "Umbrella · Shield Form",
+   "title_ru": "Зонт — форма «Щит»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/mmu_shield.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_shield.png",
+   "cubes": 13,
+   "tex_size": [
+    144,
+    144
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_shield.animation.json"
+  },
+  {
+   "id": "mmu_knights_sword",
+   "title": "Umbrella · Knight's Sword Form",
+   "title_ru": "Зонт — форма «Рыцарский меч»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/mmu_knights_sword.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_knights_sword.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_knights_sword.animation.json"
+  },
+  {
+   "id": "mmu_tachi",
+   "title": "Umbrella · Tachi Form",
+   "title_ru": "Зонт — форма «Тати»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/mmu_tachi.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_tachi.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_tachi.animation.json"
+  },
+  {
+   "id": "mmu_broadsword",
+   "title": "Umbrella · Broadsword Form",
+   "title_ru": "Зонт — форма «Двуручник»",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "sword",
+   "geo": "assets/glorygeo/geo/item/mmu_broadsword.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_broadsword.png",
+   "cubes": 11,
+   "tex_size": [
+    96,
+    96
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_broadsword.animation.json"
+  },
+  {
+   "id": "mmu_mechanical_box",
+   "title": "Umbrella · Mechanical Box",
+   "title_ru": "Зонт — механический короб",
+   "project": "silver-weapons",
+   "kind": "item",
+   "category": "umbrella",
+   "geo": "assets/glorygeo/geo/item/mmu_mechanical_box.geo.json",
+   "texture": "assets/glorygeo/textures/item/mmu_mechanical_box.png",
+   "cubes": 14,
+   "tex_size": [
+    112,
+    112
+   ],
+   "animations": "assets/glorygeo/animations/item/mmu_mechanical_box.animation.json"
+  },
+  {
+   "id": "character_card",
+   "title": "Glory Account Card",
+   "title_ru": "Карточка персонажа Glory",
+   "project": "glory-extras",
+   "kind": "item",
+   "category": "card",
+   "geo": "assets/glorygeo/geo/item/character_card.geo.json",
+   "texture": "assets/glorygeo/textures/item/character_card.png",
+   "cubes": 6,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/character_card.animation.json"
+  },
+  {
+   "id": "pistol_ammo",
+   "title": "Pistol Ammo",
+   "title_ru": "Патроны для пистолета",
+   "project": "glory-extras",
+   "kind": "item",
+   "category": "ammo",
+   "geo": "assets/glorygeo/geo/item/pistol_ammo.geo.json",
+   "texture": "assets/glorygeo/textures/item/pistol_ammo.png",
+   "cubes": 6,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/pistol_ammo.animation.json"
+  },
+  {
+   "id": "rifle_ammo",
+   "title": "Rifle Ammo",
+   "title_ru": "Патроны для винтовки",
+   "project": "glory-extras",
+   "kind": "item",
+   "category": "ammo",
+   "geo": "assets/glorygeo/geo/item/rifle_ammo.geo.json",
+   "texture": "assets/glorygeo/textures/item/rifle_ammo.png",
+   "cubes": 6,
+   "tex_size": [
+    64,
+    64
+   ],
+   "animations": "assets/glorygeo/animations/item/rifle_ammo.animation.json"
+  },
+  {
+   "id": "machine_gun_ammo",
+   "title": "Machine Gun Ammo",
+   "title_ru": "Патроны для пулемёта",
+   "project": "glory-extras",
+   "kind": "item",
+   "category": "ammo",
+   "geo": "assets/glorygeo/geo/item/machine_gun_ammo.geo.json",
+   "texture": "assets/glorygeo/textures/item/machine_gun_ammo.png",
+   "cubes": 11,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/machine_gun_ammo.animation.json"
+  },
+  {
+   "id": "hand_cannon_ammo",
+   "title": "Hand Cannon Ammo",
+   "title_ru": "Патроны для ручной пушки",
+   "project": "glory-extras",
+   "kind": "item",
+   "category": "ammo",
+   "geo": "assets/glorygeo/geo/item/hand_cannon_ammo.geo.json",
+   "texture": "assets/glorygeo/textures/item/hand_cannon_ammo.png",
+   "cubes": 8,
+   "tex_size": [
+    80,
+    80
+   ],
+   "animations": "assets/glorygeo/animations/item/hand_cannon_ammo.animation.json"
+  },
+  {
+   "id": "mechanics_table",
+   "title": "Mechanic's Table",
+   "title_ru": "Стол механика",
+   "project": "glory-extras",
+   "kind": "block",
+   "category": "table",
+   "geo": "assets/glorygeo/geo/block/mechanics_table.geo.json",
+   "texture": "assets/glorygeo/textures/block/mechanics_table.png",
+   "cubes": 42,
+   "tex_size": [
+    192,
+    192
+   ],
+   "animations": "assets/glorygeo/animations/block/mechanics_table.animation.json"
+  },
+  {
+   "id": "battle_mage_spell_book",
+   "title": "Battle Mage",
+   "title_ru": "Боевой маг",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/battle_mage_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/battle_mage_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/battle_mage_spell_book.animation.json"
+  },
+  {
+   "id": "elementalist_spell_book",
+   "title": "Elementalist",
+   "title_ru": "Элементалист",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/elementalist_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/elementalist_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/elementalist_spell_book.animation.json"
+  },
+  {
+   "id": "witch_spell_book",
+   "title": "Witch",
+   "title_ru": "Ведьма",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/witch_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/witch_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/witch_spell_book.animation.json"
+  },
+  {
+   "id": "summoner_spell_book",
+   "title": "Summoner",
+   "title_ru": "Призыватель",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/summoner_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/summoner_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/summoner_spell_book.animation.json"
+  },
+  {
+   "id": "blade_master_spell_book",
+   "title": "Blade Master",
+   "title_ru": "Мастер клинка",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/blade_master_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/blade_master_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/blade_master_spell_book.animation.json"
+  },
+  {
+   "id": "ghostblade_spell_book",
+   "title": "Ghostblade",
+   "title_ru": "Призрачный клинок",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/ghostblade_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/ghostblade_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/ghostblade_spell_book.animation.json"
+  },
+  {
+   "id": "berserker_spell_book",
+   "title": "Berserker",
+   "title_ru": "Берсерк",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/berserker_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/berserker_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/berserker_spell_book.animation.json"
+  },
+  {
+   "id": "spellblade_spell_book",
+   "title": "Spellblade",
+   "title_ru": "Магический клинок",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/spellblade_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/spellblade_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/spellblade_spell_book.animation.json"
+  },
+  {
+   "id": "sharpshooter_spell_book",
+   "title": "Sharpshooter",
+   "title_ru": "Снайпер",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/sharpshooter_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/sharpshooter_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/sharpshooter_spell_book.animation.json"
+  },
+  {
+   "id": "launcher_spell_book",
+   "title": "Launcher",
+   "title_ru": "Гренадёр",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/launcher_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/launcher_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/launcher_spell_book.animation.json"
+  },
+  {
+   "id": "mechanic_spell_book",
+   "title": "Mechanic",
+   "title_ru": "Механик",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/mechanic_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/mechanic_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/mechanic_spell_book.animation.json"
+  },
+  {
+   "id": "spitfire_spell_book",
+   "title": "Spitfire",
+   "title_ru": "Огнемётчик",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/spitfire_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/spitfire_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/spitfire_spell_book.animation.json"
+  },
+  {
+   "id": "striker_spell_book",
+   "title": "Striker",
+   "title_ru": "Боец",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/striker_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/striker_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/striker_spell_book.animation.json"
+  },
+  {
+   "id": "grappler_spell_book",
+   "title": "Grappler",
+   "title_ru": "Захватчик",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/grappler_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/grappler_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/grappler_spell_book.animation.json"
+  },
+  {
+   "id": "brawler_spell_book",
+   "title": "Brawler",
+   "title_ru": "Уличный боец",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/brawler_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/brawler_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/brawler_spell_book.animation.json"
+  },
+  {
+   "id": "qi_master_spell_book",
+   "title": "Qi Master",
+   "title_ru": "Мастер ци",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/qi_master_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/qi_master_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/qi_master_spell_book.animation.json"
+  },
+  {
+   "id": "assassin_spell_book",
+   "title": "Assassin",
+   "title_ru": "Убийца",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/assassin_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/assassin_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/assassin_spell_book.animation.json"
+  },
+  {
+   "id": "ninja_spell_book",
+   "title": "Ninja",
+   "title_ru": "Ниндзя",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/ninja_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/ninja_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/ninja_spell_book.animation.json"
+  },
+  {
+   "id": "thief_spell_book",
+   "title": "Thief",
+   "title_ru": "Вор",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/thief_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/thief_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/thief_spell_book.animation.json"
+  },
+  {
+   "id": "warlock_spell_book",
+   "title": "Warlock",
+   "title_ru": "Чернокнижник",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/warlock_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/warlock_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/warlock_spell_book.animation.json"
+  },
+  {
+   "id": "cleric_spell_book",
+   "title": "Cleric",
+   "title_ru": "Жрец",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/cleric_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/cleric_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/cleric_spell_book.animation.json"
+  },
+  {
+   "id": "knight_spell_book",
+   "title": "Knight",
+   "title_ru": "Рыцарь",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/knight_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/knight_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/knight_spell_book.animation.json"
+  },
+  {
+   "id": "exorcist_spell_book",
+   "title": "Exorcist",
+   "title_ru": "Экзорцист",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/exorcist_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/exorcist_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/exorcist_spell_book.animation.json"
+  },
+  {
+   "id": "paladin_spell_book",
+   "title": "Paladin",
+   "title_ru": "Паладин",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/paladin_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/paladin_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/paladin_spell_book.animation.json"
+  },
+  {
+   "id": "unspecialized_spell_book",
+   "title": "Unspecialized",
+   "title_ru": "Бесклассовый",
+   "project": "glory-books",
+   "kind": "item",
+   "category": "book",
+   "geo": "assets/glorygeo/geo/item/unspecialized_spell_book.geo.json",
+   "texture": "assets/glorygeo/textures/item/unspecialized_spell_book.png",
+   "cubes": 1,
+   "tex_size": [
+    16,
+    16
+   ],
+   "animations": "assets/glorygeo/animations/item/unspecialized_spell_book.animation.json"
+  }
+ ]
+}

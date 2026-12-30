@@ -1,0 +1,168 @@
+{
+ "pack": "Glory Anim",
+ "namespace": "gloryanim",
+ "playeranimator": "PlayerAnimator (KosmX) 1.21.x",
+ "note": "путь ресурсов: assets/gloryanim/player_animations/<name>.json",
+ "animations": [
+  {
+   "name": "attack_sword",
+   "kind": "attack",
+   "length_ticks": 14,
+   "stop_tick": 16,
+   "description": "One-handed horizontal slash, right to left (sword / tachi / saber).",
+   "file": "assets/gloryanim/player_animations/attack_sword.json"
+  },
+  {
+   "name": "attack_greatsword",
+   "kind": "attack",
+   "length_ticks": 18,
+   "stop_tick": 20,
+   "description": "Two-handed overhead chop with a heavy blade and a step.",
+   "file": "assets/gloryanim/player_animations/attack_greatsword.json"
+  },
+  {
+   "name": "attack_dual",
+   "kind": "attack",
+   "length_ticks": 16,
+   "stop_tick": 18,
+   "description": "Dual blades cross slash: right blade then left blade.",
+   "file": "assets/gloryanim/player_animations/attack_dual.json"
+  },
+  {
+   "name": "attack_spear",
+   "kind": "attack",
+   "length_ticks": 16,
+   "stop_tick": 18,
+   "description": "Spear lunge: pull back, thrust with a step (Battle Mage style).",
+   "file": "assets/gloryanim/player_animations/attack_spear.json"
+  },
+  {
+   "name": "attack_scythe",
+   "kind": "attack",
+   "length_ticks": 18,
+   "stop_tick": 20,
+   "description": "Wide low sweep with a scythe.",
+   "file": "assets/gloryanim/player_animations/attack_scythe.json"
+  },
+  {
+   "name": "attack_shield",
+   "kind": "attack",
+   "length_ticks": 14,
+   "stop_tick": 16,
+   "description": "Shield bash: the shield (left arm) driven forward with the shoulder.",
+   "file": "assets/gloryanim/player_animations/attack_shield.json"
+  },
+  {
+   "name": "attack_pistol",
+   "kind": "attack",
+   "length_ticks": 12,
+   "stop_tick": 14,
+   "description": "One-handed pistol: raise, aim, recoil.",
+   "file": "assets/gloryanim/player_animations/attack_pistol.json"
+  },
+  {
+   "name": "attack_rifle",
+   "kind": "attack",
+   "length_ticks": 14,
+   "stop_tick": 16,
+   "description": "Two-handed rifle: shoulder the stock, burst fire with recoil.",
+   "file": "assets/gloryanim/player_animations/attack_rifle.json"
+  },
+  {
+   "name": "attack_cannon",
+   "kind": "attack",
+   "length_ticks": 20,
+   "stop_tick": 22,
+   "description": "Heavy hand cannon: lift, brace, fire, recoil.",
+   "file": "assets/gloryanim/player_animations/attack_cannon.json"
+  },
+  {
+   "name": "attack_umbrella",
+   "kind": "attack",
+   "length_ticks": 18,
+   "stop_tick": 20,
+   "description": "Myriad Manifestation Umbrella: forward thrust, then a spinning sweep as it opens.",
+   "file": "assets/gloryanim/player_animations/attack_umbrella.json"
+  },
+  {
+   "name": "attack_fist",
+   "kind": "attack",
+   "length_ticks": 16,
+   "stop_tick": 18,
+   "description": "Bare-hand / gauntlet combo: right jab, left jab, right hook.",
+   "file": "assets/gloryanim/player_animations/attack_fist.json"
+  },
+  {
+   "name": "attack_staff",
+   "kind": "attack",
+   "length_ticks": 16,
+   "stop_tick": 18,
+   "description": "Staff / sceptre / cross: circular sweep.",
+   "file": "assets/gloryanim/player_animations/attack_staff.json"
+  },
+  {
+   "name": "attack_dagger",
+   "kind": "attack",
+   "length_ticks": 12,
+   "stop_tick": 14,
+   "description": "Quick dagger stab from a low guard.",
+   "file": "assets/gloryanim/player_animations/attack_dagger.json"
+  },
+  {
+   "name": "cast_charge",
+   "kind": "loop",
+   "length_ticks": 24,
+   "stop_tick": 26,
+   "description": "Spell charge loop: one arm raised, palm open, energy gathering.",
+   "file": "assets/gloryanim/player_animations/cast_charge.json"
+  },
+  {
+   "name": "cast_release",
+   "kind": "cast",
+   "length_ticks": 12,
+   "stop_tick": 14,
+   "description": "Spell release: palm thrust forward from the charged pose.",
+   "file": "assets/gloryanim/player_animations/cast_release.json"
+  },
+  {
+   "name": "cast_channel",
+   "kind": "loop",
+   "length_ticks": 16,
+   "stop_tick": 18,
+   "description": "Channel loop: both hands pushed forward, steady beam.",
+   "file": "assets/gloryanim/player_animations/cast_channel.json"
+  },
+  {
+   "name": "cast_summon",
+   "kind": "cast",
+   "length_ticks": 20,
+   "stop_tick": 22,
+   "description": "Summon: arms raised wide, then brought down in a sweep.",
+   "file": "assets/gloryanim/player_animations/cast_summon.json"
+  },
+  {
+   "name": "cast_heal",
+   "kind": "cast",
+   "length_ticks": 18,
+   "stop_tick": 20,
+   "description": "Heal: hands drawn to the chest, then opened outward.",
+   "file": "assets/gloryanim/player_animations/cast_heal.json"
+  },
+  {
+   "name": "cast_book",
+   "kind": "loop",
+   "length_ticks": 24,
+   "stop_tick": 26,
+   "description": "Spell book loop: book held up in the left hand, right hand tracing the spell.",
+   "file": "assets/gloryanim/player_animations/cast_book.json"
+  },
+  {
+   "name": "cast_ult",
+   "kind": "cast",
+   "length_ticks": 28,
+   "stop_tick": 30,
+   "description": "Ultimate cast: raise both hands overhead, hold, then slam down.",
+   "file": "assets/gloryanim/player_animations/cast_ult.json"
+  }
+ ]
+}

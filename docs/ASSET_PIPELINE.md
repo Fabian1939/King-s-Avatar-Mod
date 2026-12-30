@@ -85,3 +85,16 @@
 Серверная часть (регистрация, контроллеры, зависимости) проверяется компиляцией и
 запуском выделенного сервера. Визуальный рендер и анимации требуют живого клиента —
 они проверяются после появления ассетов.
+
+## 6. Присланные ассеты (черновик, ждёт интеграции)
+
+Ассеты лежат в корне репозитория, в `assets/` (namespace-папки не пересекаются):
+`happygear`, `silvergear`, `glorygear`, `glorybooks` — ванильные item/block-модели и lang;
+`glorygeo` — GeckoLib (geo + textures + animations, 96 моделей: `idle`/`attack`/`cast`);
+`gloryanim` — PlayerAnimator (20 анимаций игрока: 13 атак по типам оружия + каст-циклы),
+путь `assets/gloryanim/player_animations/<name>.json`.
+
+Описание, каталоги (`items.json`, `index.json`, `player_anims.json`), референсный Java
+(`java_ref/`) и генераторы (`tools/`) — в `docs/asset-packs/README.md`.
+Чтобы ассеты заработали в моде, их нужно перенести в `src/main/resources/assets/kingsavatar/`
+(см. §1–§4) и переименовать под существующие id/триггеры.

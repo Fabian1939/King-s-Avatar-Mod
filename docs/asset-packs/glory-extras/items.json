@@ -1,0 +1,69 @@
+{
+  "pack": "Glory extras (The King's Avatar): account card, ammo, mechanic's table",
+  "namespace": "glorygear",
+  "minecraft": "Java 1.21.1 (Fabric)",
+  "items": [
+    {
+      "id": "character_card",
+      "title": "Glory Account Card",
+      "title_ru": "Карточка персонажа Glory",
+      "kind": "item",
+      "model": "assets/glorygear/models/item/character_card.json",
+      "texture": "assets/glorygear/textures/item/character_card.png",
+      "lang_en": "item.glorygear.character_card",
+      "lang_ru": "item.glorygear.character_card"
+    },
+    {
+      "id": "pistol_ammo",
+      "title": "Pistol Ammo",
+      "title_ru": "Патроны для пистолета",
+      "kind": "item",
+      "model": "assets/glorygear/models/item/pistol_ammo.json",
+      "texture": "assets/glorygear/textures/item/pistol_ammo.png",
+      "lang_en": "item.glorygear.pistol_ammo",
+      "lang_ru": "item.glorygear.pistol_ammo"
+    },
+    {
+      "id": "rifle_ammo",
+      "title": "Rifle Ammo",
+      "title_ru": "Патроны для винтовки",
+      "kind": "item",
+      "model": "assets/glorygear/models/item/rifle_ammo.json",
+      "texture": "assets/glorygear/textures/item/rifle_ammo.png",
+      "lang_en": "item.glorygear.rifle_ammo",
+      "lang_ru": "item.glorygear.rifle_ammo"
+    },
+    {
+      "id": "machine_gun_ammo",
+      "title": "Machine Gun Ammo",
+      "title_ru": "Патроны для пулемёта",
+      "kind": "item",
+      "model": "assets/glorygear/models/item/machine_gun_ammo.json",
+      "texture": "assets/glorygear/textures/item/machine_gun_ammo.png",
+      "lang_en": "item.glorygear.machine_gun_ammo",
+      "lang_ru": "item.glorygear.machine_gun_ammo"
+    },
+    {
+      "id": "hand_cannon_ammo",
+      "title": "Hand Cannon Ammo",
+      "title_ru": "Патроны для ручной пушки",
+      "kind": "item",
+      "model": "assets/glorygear/models/item/hand_cannon_ammo.json",
+      "texture": "assets/glorygear/textures/item/hand_cannon_ammo.png",
+      "lang_en": "item.glorygear.hand_cannon_ammo",
+      "lang_ru": "item.glorygear.hand_cannon_ammo"
+    },
+    {
+      "id": "mechanics_table",
+      "title": "Mechanic's Table",
+      "title_ru": "Стол механика",
+      "kind": "block",
+      "block_model": "assets/glorygear/models/block/mechanics_table.json",
+      "blockstate": "assets/glorygear/blockstates/mechanics_table.json",
+      "item_model": "assets/glorygear/models/item/mechanics_table.json",
+      "texture": "assets/glorygear/textures/block/mechanics_table.png",
+      "lang_en": "item.glorygear.mechanics_table",
+      "lang_ru": "item.glorygear.mechanics_table"
+    }
+  ]
+}

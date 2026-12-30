@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "glorybooks:item/mechanic_spell_book"
+  }
+}
