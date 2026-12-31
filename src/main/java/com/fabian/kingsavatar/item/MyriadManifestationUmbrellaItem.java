@@ -1,5 +1,11 @@
 package com.fabian.kingsavatar.item;
 
+import software.bernie.geckolib.animatable.GeoAnimatable;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -25,7 +31,9 @@ import java.util.List;
  * В форме {@link UmbrellaForm#MAGIC_STAFF} ближний бой также отключён (магическая форма). Каст заклинаний
  * идёт из экипированной книги Spell Engine и не зависит от формы зонта (см. SpellContainerSourceMixin).
  */
-public class MyriadManifestationUmbrellaItem extends SwordItem {
+public class MyriadManifestationUmbrellaItem extends SwordItem implements GeoAnimatable {
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
     /** Индекс режима закрытого зонта (стартовое состояние, как в креативном инвентаре). */
     public static final int CLOSED_FORM = UmbrellaForm.CLOSED.ordinal();
     private static final int GUN_FORM = UmbrellaForm.GATLING_GUN.ordinal();
@@ -118,5 +126,29 @@ public class MyriadManifestationUmbrellaItem extends SwordItem {
         }
         tooltip.add(Component.translatable("item.kingsavatar.myriad_manifestation_umbrella.hint")
                 .withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar registrar) {
+        registrar.add(new AnimationController<>(this, "handle", 4, state -> {
+            if (com.fabian.kingsavatar.client.UmbrellaClientHandler.formChangePulseActive()) {
+                return state.setAndContinue(RawAnimation.begin().thenPlay("cast"));
+            }
+            if (com.fabian.kingsavatar.client.anim.GloryClientAnimHandler.swingPulseActive()) {
+                return state.setAndContinue(RawAnimation.begin().thenPlay("attack"));
+            }
+            return state.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+
+    @Override
+    public double getTick(Object object) {
+        net.minecraft.client.Minecraft client = net.minecraft.client.Minecraft.getInstance();
+        return client.level != null ? client.level.getGameTime() : 0;
     }
 }

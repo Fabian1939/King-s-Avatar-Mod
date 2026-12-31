@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/hunting_seeker"
-  }
+  "parent": "minecraft:builtin/entity"
 }

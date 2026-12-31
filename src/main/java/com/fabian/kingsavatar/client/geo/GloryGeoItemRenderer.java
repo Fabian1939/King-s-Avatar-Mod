@@ -11,6 +11,11 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
  */
 public class GloryGeoItemRenderer<I extends Item & GeoAnimatable> extends GeoItemRenderer<I> {
     public GloryGeoItemRenderer(I item) {
-        super(GloryGeoModels.item(BuiltInRegistries.ITEM.getKey(item).getPath()));
+        this(item, BuiltInRegistries.ITEM.getKey(item).getPath());
+    }
+
+    /** Модель по имени geo-файла (например форма зонта {@code mmu_<form>}). */
+    public GloryGeoItemRenderer(I item, String modelName) {
+        super(GloryGeoModels.item(modelName));
     }
 }

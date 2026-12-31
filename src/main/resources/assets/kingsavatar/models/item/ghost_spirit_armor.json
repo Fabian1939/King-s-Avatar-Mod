@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/ghost_spirit_armor"
-  }
+  "parent": "happygear:item/ghost_spirit_armor"
 }

@@ -10,7 +10,7 @@
   ],
   "client": [
     "AbstractClientPlayerMixin",
-    "FirearmItemGeoMixin"
+    "ItemGeoRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -36,5 +36,6 @@
     "runes": "*",
     "playeranimator": ">=2.0",
     "geckolib": ">=4.7"
-  }
+  },
+  "accessWidener": "kingsavatar.accesswidener"
 }

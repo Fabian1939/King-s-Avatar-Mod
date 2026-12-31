@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "glorybooks:item/brawler_spell_book"
+  }
+}

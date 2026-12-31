@@ -12,7 +12,7 @@
         "ticks": 12
       },
       "animation": {
-        "id": "spell_engine:one_handed_sky_charge"
+        "id": "gloryanim:cast_channel"
       },
       "sound": {
         "id": "spell_engine:generic_frost_casting",

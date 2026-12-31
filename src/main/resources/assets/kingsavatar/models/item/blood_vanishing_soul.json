@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/blood_vanishing_soul"
-  }
+  "parent": "silvergear:item/blood_vanishing_soul"
 }

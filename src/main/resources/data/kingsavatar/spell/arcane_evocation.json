@@ -12,7 +12,7 @@
         "ticks": 10
       },
       "animation": {
-        "id": "spell_engine:one_handed_levitate_channel"
+        "id": "gloryanim:cast_summon"
       },
       "movement_speed": 0.0,
       "start_sound": {

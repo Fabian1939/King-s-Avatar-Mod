@@ -7,7 +7,7 @@
   "active": {},
   "release": {
     "animation": {
-      "id": "spell_engine:weapon_one_handed_slam"
+      "id": "gloryanim:cast_release"
     },
     "sound": {
       "id": "spell_engine:generic_frost_release"

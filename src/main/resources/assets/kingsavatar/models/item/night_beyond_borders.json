@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/night_beyond_borders"
-  }
+  "parent": "silvergear:item/night_beyond_borders"
 }

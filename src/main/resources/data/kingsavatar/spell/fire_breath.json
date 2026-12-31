@@ -12,7 +12,7 @@
         "ticks": 25
       },
       "animation": {
-        "id": "spell_engine:two_handed_channeling"
+        "id": "gloryanim:cast_channel"
       },
       "start_sound": {
         "id": "spell_engine:generic_fire_ignite"

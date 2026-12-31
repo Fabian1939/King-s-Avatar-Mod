@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/spell_book/cleric"
-  }
+  "parent": "glorybooks:item/cleric_spell_book"
 }

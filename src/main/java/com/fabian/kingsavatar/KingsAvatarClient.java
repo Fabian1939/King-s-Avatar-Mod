@@ -1,6 +1,7 @@
 package com.fabian.kingsavatar;
 
 import com.fabian.kingsavatar.client.FirearmClientHandler;
+import com.fabian.kingsavatar.client.anim.GloryClientAnimHandler;
 import com.fabian.kingsavatar.client.geo.GeoAssets;
 import com.fabian.kingsavatar.client.geo.GloryGeoEntityRenderer;
 import com.fabian.kingsavatar.client.geo.GloryGeoModels;
@@ -80,6 +81,7 @@ public class KingsAvatarClient implements ClientModInitializer {
         // Огнестрельное оружие в стиле TAC/TACZ: клавиши, ввод/отдача и HUD.
         FirearmKeybinds.init();
         FirearmClientHandler.init();
+        GloryClientAnimHandler.init();
         HudRenderCallback.EVENT.register((graphics, deltaTracker) -> FirearmHud.render(graphics));
     }
 }

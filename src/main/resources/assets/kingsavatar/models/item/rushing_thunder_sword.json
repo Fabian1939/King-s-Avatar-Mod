@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/rushing_thunder_sword"
-  }
+  "parent": "silvergear:item/rushing_thunder_sword"
 }

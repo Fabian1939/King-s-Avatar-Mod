@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/dust_dawn"
-  }
+  "parent": "happygear:item/dust_dawn"
 }

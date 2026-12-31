@@ -7,7 +7,7 @@
   "active": {},
   "release": {
     "animation": {
-      "id": "spell_engine:one_handed_area_release_air_wave"
+      "id": "gloryanim:cast_release"
     },
     "sound": {
       "id": "spell_engine:generic_arcane_release"

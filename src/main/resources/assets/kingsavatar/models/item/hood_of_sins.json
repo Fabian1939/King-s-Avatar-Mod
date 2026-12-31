@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/hood_of_sins"
-  }
+  "parent": "happygear:item/hood_of_sins"
 }

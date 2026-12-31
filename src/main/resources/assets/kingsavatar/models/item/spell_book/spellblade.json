@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/spell_book/spellblade"
-  }
+  "parent": "glorybooks:item/spellblade_spell_book"
 }

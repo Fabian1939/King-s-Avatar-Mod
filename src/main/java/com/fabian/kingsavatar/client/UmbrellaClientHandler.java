@@ -1,7 +1,6 @@
 package com.fabian.kingsavatar.client;
 
 import com.fabian.kingsavatar.client.MechanicsTableScreen;
-import com.fabian.kingsavatar.client.anim.GloryPlayerAnimations;
 import com.fabian.kingsavatar.item.MyriadManifestationUmbrellaItem;
 import com.fabian.kingsavatar.item.UmbrellaForm;
 import com.fabian.kingsavatar.network.ModNetworking;
@@ -16,6 +15,7 @@ import java.util.Map;
 
 /** Обработка клавиш зонта на клиенте. */
 public final class UmbrellaClientHandler {
+    private static int lastFormChangeTick = -100;
 
     public static void init() {
         // Открытие экрана стола механика по запросу сервера.
@@ -46,8 +46,7 @@ public final class UmbrellaClientHandler {
             int next = UmbrellaConfig.nextForm(current);
             if (next != current) {
                 ClientPlayNetworking.send(new ModNetworking.SetUmbrellaFormPayload(next));
-                GloryPlayerAnimations.play(player, "umbrella_" + UmbrellaForm.byIndex(next).id(),
-                        GloryPlayerAnimations.PRIORITY_UMBRELLA, 4);
+                lastFormChangeTick = player.tickCount;
                 current = next;
             }
         }
@@ -61,8 +60,7 @@ public final class UmbrellaClientHandler {
             if (form >= 0 && form < UmbrellaForm.count()
                     && down && !was && !UmbrellaConfig.isDisabled(form) && form != current) {
                 ClientPlayNetworking.send(new ModNetworking.SetUmbrellaFormPayload(form));
-                GloryPlayerAnimations.play(player, "umbrella_" + UmbrellaForm.byIndex(form).id(),
-                        GloryPlayerAnimations.PRIORITY_UMBRELLA, 4);
+                lastFormChangeTick = player.tickCount;
                 current = form;
             }
             UmbrellaConfig.setDown(form, down);
@@ -70,4 +68,10 @@ public final class UmbrellaClientHandler {
     }
 
     private UmbrellaClientHandler() {}
+
+    /** Импульс смены формы — для geo-анимации предмета "cast". */
+    public static boolean formChangePulseActive() {
+        net.minecraft.client.Minecraft client = net.minecraft.client.Minecraft.getInstance();
+        return client.player != null && client.player.tickCount - lastFormChangeTick < 8;
+    }
 }

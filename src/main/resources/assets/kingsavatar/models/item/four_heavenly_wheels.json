@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/four_heavenly_wheels"
-  }
+  "parent": "silvergear:item/four_heavenly_wheels"
 }

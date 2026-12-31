@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/soulful_short_boots"
-  }
+  "parent": "happygear:item/soulful_short_boots"
 }

@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/ghost_killer_seal"
-  }
+  "parent": "silvergear:item/ghost_killer_seal"
 }

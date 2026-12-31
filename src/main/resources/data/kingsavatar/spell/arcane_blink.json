@@ -7,7 +7,7 @@
   "active": {},
   "release": {
     "animation": {
-      "id": "spell_engine:one_handed_area_release"
+      "id": "gloryanim:cast_book"
     },
     "sound": {
       "id": "minecraft:entity.enderman.teleport"

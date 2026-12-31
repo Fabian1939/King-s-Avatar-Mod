@@ -41,11 +41,12 @@ public class FirearmItem extends Item implements GeoAnimatable {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar registrar) {
         registrar.add(new AnimationController<>(this, "handle", 4, state -> {
+            // Анимации пака glorygeo: idle / attack (выстрел) / cast (перезарядка).
             if (FirearmClientHandler.reloadTicksLeft() > 0) {
-                return state.setAndContinue(RawAnimation.begin().thenPlay("reload"));
+                return state.setAndContinue(RawAnimation.begin().thenPlay("cast"));
             }
-            if (FirearmClientHandler.isAds()) {
-                return state.setAndContinue(RawAnimation.begin().thenLoop("ads"));
+            if (FirearmClientHandler.firePulseActive()) {
+                return state.setAndContinue(RawAnimation.begin().thenPlay("attack"));
             }
             return state.setAndContinue(RawAnimation.begin().thenLoop("idle"));
         }));

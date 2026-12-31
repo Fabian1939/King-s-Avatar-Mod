@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/curse_of_destruction"
-  }
+  "parent": "minecraft:builtin/entity"
 }

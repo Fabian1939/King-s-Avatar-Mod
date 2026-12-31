@@ -13,7 +13,7 @@
         "release_fx": true
       },
       "animation": {
-        "id": "spell_engine:one_handed_levitate_channel"
+        "id": "gloryanim:cast_ult"
       },
       "movement_speed": 0.0,
       "start_sound": {

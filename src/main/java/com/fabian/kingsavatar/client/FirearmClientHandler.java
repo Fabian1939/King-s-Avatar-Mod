@@ -16,6 +16,7 @@ import net.minecraft.util.Mth;
  */
 public final class FirearmClientHandler {
     private static boolean wasLeft;
+    private static int lastFireTick = -100;
     private static boolean wasRight;
     private static boolean ads;
     private static float adsProgress;
@@ -106,16 +107,16 @@ public final class FirearmClientHandler {
         boolean right = client.options.keyUse.isDown();
         if (left && !wasLeft) {
             ClientPlayNetworking.send(new ModNetworking.FireStartPayload());
-            GloryPlayerAnimations.play(player, "firearm_fire", GloryPlayerAnimations.PRIORITY_FIREARM, 2);
+            lastFireTick = player.tickCount;
+            GloryPlayerAnimations.play(player, GloryPlayerAnimations.fireAnim(gun.type()),
+                    GloryPlayerAnimations.PRIORITY_FIREARM, 2);
         } else if (!left && wasLeft) {
             ClientPlayNetworking.send(new ModNetworking.FireStopPayload());
         }
         if (right != wasRight) {
             ads = right;
             ClientPlayNetworking.send(new ModNetworking.AdsPayload(right));
-            if (right) {
-                GloryPlayerAnimations.play(player, "firearm_ads", GloryPlayerAnimations.PRIORITY_ADS, 4);
-            } else {
+            if (!right) {
                 GloryPlayerAnimations.stop(player, GloryPlayerAnimations.PRIORITY_ADS);
             }
         }
@@ -124,7 +125,7 @@ public final class FirearmClientHandler {
 
         while (FirearmKeybinds.RELOAD.consumeClick()) {
             ClientPlayNetworking.send(new ModNetworking.ReloadPayload());
-            GloryPlayerAnimations.play(player, "firearm_reload", GloryPlayerAnimations.PRIORITY_FIREARM, 3);
+            // Анимация перезарядки — geo-анимация предмета "cast" (пак glorygeo).
             // Мгновенный отклик HUD: сервер подтвердит магазин сам, прогресс показываем сразу.
             int mag = FirearmHelper.getMag(gun.stack());
             if (mag < gun.type().capacity()) {
@@ -149,6 +150,12 @@ public final class FirearmClientHandler {
             return 1.0F;
         }
         return Mth.lerp(adsProgress, 1.0F, gun.type().stats().adsZoom());
+    }
+
+    /** Короткий импульс после выстрела — для geo-анимации предмета "attack". */
+    public static boolean firePulseActive() {
+        Minecraft client = Minecraft.getInstance();
+        return client.player != null && client.player.tickCount - lastFireTick < 6;
     }
 
     public static boolean isAds() {

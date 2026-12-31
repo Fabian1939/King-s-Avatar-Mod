@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/aqua_lightning"
-  }
+  "parent": "silvergear:item/aqua_lightning"
 }

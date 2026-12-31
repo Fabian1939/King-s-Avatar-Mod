@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/heavenly_crimson_lotus"
-  }
+  "parent": "silvergear:item/heavenly_crimson_lotus"
 }

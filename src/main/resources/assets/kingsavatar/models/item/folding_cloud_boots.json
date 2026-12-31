@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/folding_cloud_boots"
-  }
+  "parent": "happygear:item/folding_cloud_boots"
 }

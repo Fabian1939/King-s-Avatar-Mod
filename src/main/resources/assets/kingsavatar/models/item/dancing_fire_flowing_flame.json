@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/dancing_fire_flowing_flame"
-  }
+  "parent": "silvergear:item/dancing_fire_flowing_flame"
 }

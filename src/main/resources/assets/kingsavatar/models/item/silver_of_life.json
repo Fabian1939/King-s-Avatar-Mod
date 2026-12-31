@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/silver_of_life"
-  }
+  "parent": "silvergear:item/silver_of_life"
 }

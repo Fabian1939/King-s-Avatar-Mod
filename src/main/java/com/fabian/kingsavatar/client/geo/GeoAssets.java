@@ -6,15 +6,28 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 /**
- * Проверка наличия geo-ассетов в ресурсах (мод/ресурспак).
+ * Проверка наличия geo/анимационных ассетов в ресурсах (мод/ресурспак).
  *
- * <p>Пока модели/текстуры/анимации не присланы, все проверки возвращают false и мод
- * работает на старых запечённых моделях. Как только файлы появляются в ресурсах —
- * включается GeckoLib-пайплайн без правок кода.</p>
+ * <p>Паки ассетов живут в собственных неймспейсах: {@code glorygeo} (geo-модели,
+ * текстуры и анимации предметов/блоков), {@code gloryanim} (анимации игрока
+ * PlayerAnimator). Собственные ассеты мода остаются в {@code kingsavatar}
+ * (например geo-модели призванных существ). Если файла нет — проверка возвращает
+ * false и мод работает на запечённых моделях паков (silvergear/happygear/...).</p>
  */
 public final class GeoAssets {
+    public static final String GEO_NAMESPACE = "glorygeo";
+    public static final String ANIM_NAMESPACE = "gloryanim";
+
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(KingsAvatarMod.MOD_ID, path);
+    }
+
+    public static ResourceLocation geoId(String path) {
+        return ResourceLocation.fromNamespaceAndPath(GEO_NAMESPACE, path);
+    }
+
+    public static ResourceLocation animId(String path) {
+        return ResourceLocation.fromNamespaceAndPath(ANIM_NAMESPACE, path);
     }
 
     private static boolean has(ResourceLocation id) {
@@ -27,14 +40,26 @@ public final class GeoAssets {
         return has(id("geo/entity/" + name + ".geo.json"));
     }
 
-    /** {@code assets/kingsavatar/geo/item/<name>.geo.json} */
+    /** {@code assets/glorygeo/geo/item/<name>.geo.json} (или kingsavatar как fallback). */
     public static boolean hasItemModel(String name) {
-        return has(id("geo/item/" + name + ".geo.json"));
+        return has(itemModelId(name));
     }
 
-    /** {@code assets/kingsavatar/player_animation/<name>.json} (PlayerAnimator). */
+    /** Неймспейс/путь geo-модели предмета: сначала glorygeo, затем kingsavatar. */
+    public static ResourceLocation itemModelId(String name) {
+        ResourceLocation pack = geoId("geo/item/" + name + ".geo.json");
+        return has(pack) ? pack : id("geo/item/" + name + ".geo.json");
+    }
+
+    /** {@code assets/gloryanim/player_animation/<name>.json} (PlayerAnimator). */
     public static boolean hasPlayerAnimation(String name) {
-        return has(id("player_animation/" + name + ".json"));
+        return has(playerAnimationId(name));
+    }
+
+    /** Неймспейс/путь анимации игрока: сначала gloryanim, затем kingsavatar. */
+    public static ResourceLocation playerAnimationId(String name) {
+        ResourceLocation pack = animId("player_animation/" + name + ".json");
+        return has(pack) ? pack : id("player_animation/" + name + ".json");
     }
 
     private GeoAssets() {}

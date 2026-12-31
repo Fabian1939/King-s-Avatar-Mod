@@ -7,7 +7,7 @@
   "active": {},
   "release": {
     "animation": {
-      "id": "spell_engine:one_handed_healing_release"
+      "id": "gloryanim:cast_release"
     }
   },
   "impacts": [

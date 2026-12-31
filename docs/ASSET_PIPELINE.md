@@ -1,100 +1,97 @@
-# Пайплайн моделей, текстур и анимаций (GeckoLib + PlayerAnimator)
+# Пайплайн ассетов King's Avatar (GeckoLib + PlayerAnimator)
 
-Мод поддерживает два агрегатора ассетов:
+Актуально после интеграции паков из `assets/` (коммит `89953a8`).
 
-- **GeckoLib 4.7+** — geo-модели (Bedrock/Blockbench), текстуры и анимации предметов и сущностей.
-- **PlayerAnimator 2.0+ (KosmX)** — анимации игрока (стойки, стрельба, перезарядка, ADS, формы зонта).
+## Паки и неймспейсы
 
-Оба подключены как зависимости (`build.gradle`, `fabric.mod.json`). Код уже содержит
-рендереры, контроллеры и триггеры; **пока ассетов нет, всё работает на старых запечённых
-моделях и без анимаций игрока**. Как только файлы ниже появляются в ресурсах — пайплайн
-включается сам, без правок Java-кода (кроме одного переключателя моделей предметов, см. §4).
+Паки лежат в `assets/` (исходники) и копируются в `src/main/resources/assets/` при интеграции:
 
-## 1. GeckoLib: сущности (призванные существа, будущие NPC)
-
-Кладём в `src/main/resources/assets/kingsavatar/`:
-
-| Что | Путь | Формат |
+| Пак | Неймспейс | Содержимое |
 |---|---|---|
-| Модель | `geo/entity/<name>.geo.json` | Bedrock geo, `format_version` 1.12.0+ |
-| Текстура | `textures/entity/<name>.png` | PNG |
-| Анимации | `animations/entity/<name>.animation.json` | Bedrock animation, `format_version` 1.8.0+ |
+| `glorygeo` | `glorygeo` | geo-модели предметов/блоков (`geo/item|block/<name>.geo.json`), текстуры (`textures/item|block/<name>.png`), анимации (`animations/item|block/<name>.animation.json`) |
+| `gloryanim` | `gloryanim` | анимации игрока PlayerAnimator; при копировании каталог `player_animations` переименован в `player_animation` (конвенция PlayerAnimator) |
+| `silvergear` | `silvergear` | запечённые item-модели серебряного оружия + текстуры |
+| `happygear` | `happygear` | item-модели брони/колец Happy + текстуры + lang |
+| `glorybooks` | `glorybooks` | item-модели 25 книг классов + текстуры + lang |
+| `glorygear` | `glorygear` | item-модели патронов/карты/стола механика, blockstates, текстуры, lang |
 
-Имена (`<name>`) и ожидаемые анимации:
+## Отображение предметов
 
-| `<name>` | Сущность | Анимации контроллера `core` |
+- **Запечённые модели паков**: модели `assets/kingsavatar/models/item/<name>.json` стали
+  parent-редиректами на модели паков (`silvergear:item/<name>`, `happygear:item/<name>`,
+  `glorygear:item/<name>`; алиасы: `account_card → glorygear:item/character_card`,
+  `gatling_ammo → glorygear:item/machine_gun_ammo`). Книги:
+  `kingsavatar:item/spell_book/<class> → glorybooks:item/<class>_spell_book`.
+  Стол механика: blockstates + block-модель редиректятся на `glorygear:block/mechanics_table`.
+- **Анимированные geo-предметы** (стволы, магическое оружие с geo-моделью, зонт):
+  их kingsavatar-модели имеют `parent: minecraft:builtin/entity`, поэтому ванильный
+  рендер уходит в GeckoLib BEWLR. Клиентский миксин `ItemGeoRendererMixin` (на `Item`)
+  отдаёт `GloryGeoItemRenderer`, если в ресурсах есть geo-модель; для зонта —
+  `GloryGeoUmbrellaRenderer` с моделью по текущей форме.
+- **Зонт**: форма `CLOSED` → `myriad_manifestation_umbrella.geo.json`, остальные →
+  `mmu_<form>.geo.json` (`mmu_tonfa`, `mmu_gatling_gun`, `mmu_broadsword`, …).
+- **Призванные существа**: geo-модели ищутся в `kingsavatar:geo/entity/<name>.geo.json`
+  (в паках их пока нет) — иначе старые запечённые модели. Код готов принять файлы без правок.
+
+## Анимации GeckoLib (предметы)
+
+Имена анимаций в паке `glorygeo`: **`idle`, `attack`, `cast`**. Контроллер `handle`:
+
+| Предмет | idle | attack | cast |
+|---|---|---|---|
+| Стволы (`FirearmItem`) | цикл в покое | импульс выстрела (ЛКМ) | перезарядка (R) |
+| Магическое оружие (`MagicWeaponItem`) | цикл | импульс удара (ЛКМ) | — |
+| Зонт (`MyriadManifestationUmbrellaItem`) | цикл | импульс удара | смена формы |
+
+ADS отдельной анимации в паке не имеет — зум/руки работают через клиентский handler.
+
+## Анимации игрока (PlayerAnimator, пак `gloryanim`)
+
+Файлы: `assets/gloryanim/player_animation/<name>.json` (формат emote PlayerAnimator).
+Триггеры (`GloryPlayerAnimations`, слои с приоритетами и fade):
+
+| Триггер | Анимация | Приоритет |
 |---|---|---|
-| `arcane_emitter` | Arcane Emitter | `idle` (loop), `move` (loop) |
-| `fire_hydra` | Fire Hydra | `idle`, `move` |
-| `frost_elemental` | Frost Elemental | `idle`, `move` |
+| Выстрел: RIFLE / GATLING | `attack_rifle` | 20 |
+| Выстрел: PISTOL / REVOLVER | `attack_pistol` | 20 |
+| Выстрел: HAND_CANNON | `attack_cannon` | 20 |
+| Удар ближнего боя | `attack_sword` / `attack_greatsword` / `attack_dagger` / `attack_scythe` / `attack_spear` / `attack_dual` / `attack_fist` / `attack_shield` (таблица `GloryClientAnimHandler.MELEE_ANIMS`) | 19 |
+| Удар зонтом | `attack_umbrella` | 19 |
+| Магическое оружие (удар) | `attack_staff` | 19 |
+| Пустая рука | `attack_fist` | 19 |
 
-Рендерер выбирается автоматически при bake рендереров (`KingsAvatarClient.summonRenderer`):
-есть `geo/entity/<name>.geo.json` → `GloryGeoEntityRenderer`, иначе legacy-модель.
-Новые сущности: наследуем `GlorySummonedEntity` (или реализуем `GeoAnimatable`) и
-регистрируем тем же `summonRenderer(...)`.
+Таблица ближнего боя (id предмета → анимация): щиты `silver_of_life`, `wall_of_sigh`;
+парные `dancing_shadows`; кулаки/тонфа `flame_fists`, `flying_drops_tonfa`;
+копьё `heavenly_crimson_lotus`; коса `death_savvy`; двуручные `endless_sorrows`,
+`shattered_divinity`; кинжалы `sixteen_leaves`, `sixteen_nights`, `blood_vanishing_soul`,
+`silent_roar`, `ghost_killer_seal`, `divine_chain`; остальное — `attack_sword`.
 
-## 2. GeckoLib: предметы (стволы и прочее)
+## Анимации кастов заклинаний
 
-| Что | Путь |
-|---|---|
-| Модель | `geo/item/<name>.geo.json` |
-| Текстура | `textures/item/<name>.png` |
-| Анимации | `animations/item/<name>.animation.json` |
+В JSON заклинаний (`data/kingsavatar/spell/*.json`) поля `active.cast.animation.id` и
+`release.animation.id` указывают на пак `gloryanim`:
 
-`<name>` = id ствола: `gatling_gun`, `automatic_pistol`, `revolver`, `rifle`, `hand_cannon`.
-Анимации контроллера `handle`: `idle` (loop), `ads` (loop), `reload` (play).
-
-`FirearmItem` реализует `GeoAnimatable` + `GeoRenderProvider`: при наличии geo-модели
-`getGeoItemRenderer()` отдаёт `GloryGeoItemRenderer`. **Важно:** чтобы GeckoLib-рендерер
-предмета вызывался, модель предмета в `models/item/<name>.json` должна иметь
-`"parent": "minecraft:builtin/entity"` (сейчас там обычная generated-модель). Когда
-пришлёте geo-модели стволов — я переключу parent у этих пяти файлов (одна строка на файл);
-до этого geo-модель просто не активируется и ничего не ломает.
-
-## 3. PlayerAnimator: анимации игрока
-
-Кладём в `src/main/resources/assets/kingsavatar/player_animation/<name>.json`
-(формат Blockbench «Player Animation» / Emotecraft, который читает PlayerAnimator).
-
-Триггеры уже подключены (`GloryPlayerAnimations`):
-
-| `<name>` | Когда проигрывается | Слой |
+| Группа заклинаний | cast | release |
 |---|---|---|
-| `firearm_fire` | нажатие спуска (ЛКМ) | 20 |
-| `firearm_reload` | перезарядка (R) | 20 |
-| `firearm_ads` | вход в ADS (ПКМ), снимается при выходе | 21 |
-| `umbrella_<form>` | смена формы зонта | 22 |
+| Призывы (`fire_hydra`, `frost_elemental`, `arcane_evocation`) | `cast_summon` | `cast_release` |
+| Каналы (`arcane_beam`, `fire_breath`, `frost_blizzard`) | `cast_channel` | `cast_release` |
+| Ульты (`arcane_explosion`, `fire_meteor`, `fire_storm`, `frost_nova`, `arcane_barrage`) | `cast_ult` | `cast_release` |
+| Щиты/blink (`frost_shield`, `arcane_blink`) | `cast_book` | `cast_book` |
+| Остальные | `cast_charge` | `cast_release` |
 
-`<form>` = id формы: `closed`, `claw`, `tonfa`, `gatling_gun`, `mechanical_box`,
-`magic_staff`, `battle_lance`, `ninjato` (см. `UmbrellaForm`).
+## Access widener
 
-Пока файла нет — `play(...)` тихо ничего не делает. Свои анимации можно добавлять
-вызовом `GloryPlayerAnimations.play(player, "<name>", priority, fadeInTicks)`.
+`src/main/resources/kingsavatar.accesswidener` (named, для Loom) открывает
+`CreativeModeTabs.FUNCTIONAL_BLOCKS`. При упаковке тестового jar он транслируется в
+intermediary; в репозитории остаётся named-версия.
 
-## 4. Чек-лист внедрения присланных ассетов
+## Чек-лист при добавлении новых ассетов
 
-1. Разложить файлы по путям выше (имена строго из таблиц).
-2. Для стволов: переключить `models/item/<gun>.json` на `"parent": "minecraft:builtin/entity"`.
-3. Пересобрать (`javac`/Loom) и проверить в клиенте: сущности и стволы рендерятся через
-   GeckoLib, анимации игрока проигрываются на триггерах.
-4. При необходимости добавить контроллеры/анимации (например `attack`, `death`) —
-   в `GlorySummonedEntity.registerControllers` / `FirearmItem.registerControllers`.
-
-## 5. Границы проверки
-
-Серверная часть (регистрация, контроллеры, зависимости) проверяется компиляцией и
-запуском выделенного сервера. Визуальный рендер и анимации требуют живого клиента —
-они проверяются после появления ассетов.
-
-## 6. Присланные ассеты (черновик, ждёт интеграции)
-
-Ассеты лежат в корне репозитория, в `assets/` (namespace-папки не пересекаются):
-`happygear`, `silvergear`, `glorygear`, `glorybooks` — ванильные item/block-модели и lang;
-`glorygeo` — GeckoLib (geo + textures + animations, 96 моделей: `idle`/`attack`/`cast`);
-`gloryanim` — PlayerAnimator (20 анимаций игрока: 13 атак по типам оружия + каст-циклы),
-путь `assets/gloryanim/player_animations/<name>.json`.
-
-Описание, каталоги (`items.json`, `index.json`, `player_anims.json`), референсный Java
-(`java_ref/`) и генераторы (`tools/`) — в `docs/asset-packs/README.md`.
-Чтобы ассеты заработали в моде, их нужно перенести в `src/main/resources/assets/kingsavatar/`
-(см. §1–§4) и переименовать под существующие id/триггеры.
+1. Положить файлы в `assets/<пак>/…` и скопировать в `src/main/resources/assets/<пак>/…`
+   (для анимаций игрока — каталог `player_animation`).
+2. Для нового анимированного предмета: geo+текстура+анимации в `glorygeo`, kingsavatar
+   item-модель с `parent: minecraft:builtin/entity`, предмет реализует `GeoAnimatable`
+   (контроллер `handle`, анимации `idle/attack/cast`).
+3. Для нового предмета с запечённой моделью: parent-редирект kingsavatar-модели на пак.
+4. Новые анимации игрока: добавить триггер в `GloryPlayerAnimations`/`GloryClientAnimHandler`.
+5. Проверить: компиляция, запуск сервера, валидность JSON, паритет lang.

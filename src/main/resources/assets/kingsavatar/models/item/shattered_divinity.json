@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/shattered_divinity"
-  }
+  "parent": "happygear:item/shattered_divinity"
 }

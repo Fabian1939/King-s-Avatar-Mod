@@ -1,5 +1,6 @@
 package com.fabian.kingsavatar.client.geo;
 
+import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import software.bernie.geckolib.model.DefaultedItemGeoModel;
@@ -19,7 +20,10 @@ public final class GloryGeoModels {
     }
 
     public static <T extends GeoAnimatable> DefaultedItemGeoModel<T> item(String name) {
-        return new DefaultedItemGeoModel<>(GeoAssets.id(name));
+        // Пак glorygeo несёт geo/текстуры/анимации предметов; kingsavatar — fallback.
+        ResourceLocation base = GeoAssets.hasItemModel(name)
+                ? GeoAssets.geoId(name) : GeoAssets.id(name);
+        return new DefaultedItemGeoModel<>(base);
     }
 
     private GloryGeoModels() {}

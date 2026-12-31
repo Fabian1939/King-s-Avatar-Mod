@@ -20,7 +20,7 @@
         }
       },
       "animation": {
-        "id": "spell_engine:weapon_spearthrow_ready"
+        "id": "gloryanim:cast_charge"
       },
       "sound": {
         "id": "spell_engine:generic_frost_casting",
@@ -44,7 +44,7 @@
   },
   "release": {
     "animation": {
-      "id": "spell_engine:weapon_spearthrow_toss"
+      "id": "gloryanim:cast_release"
     },
     "pitch_shift": 0.75,
     "sound": {

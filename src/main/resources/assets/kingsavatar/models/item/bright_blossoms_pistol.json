@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/bright_blossoms_pistol"
-  }
+  "parent": "minecraft:builtin/entity"
 }

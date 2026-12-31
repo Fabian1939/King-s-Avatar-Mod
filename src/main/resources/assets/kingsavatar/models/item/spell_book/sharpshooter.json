@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kingsavatar:item/spell_book/sharpshooter"
-  }
+  "parent": "glorybooks:item/sharpshooter_spell_book"
 }

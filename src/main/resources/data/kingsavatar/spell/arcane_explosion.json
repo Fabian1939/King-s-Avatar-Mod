@@ -8,7 +8,7 @@
     "cast": {
       "duration": 1.5,
       "animation": {
-        "id": "spell_engine:one_handed_area_charge"
+        "id": "gloryanim:cast_ult"
       },
       "sound": {
         "id": "spell_engine:generic_arcane_casting",
@@ -36,7 +36,7 @@
   },
   "release": {
     "animation": {
-      "id": "spell_engine:one_handed_area_release"
+      "id": "gloryanim:cast_release"
     },
     "visuals": {
       "particles": [

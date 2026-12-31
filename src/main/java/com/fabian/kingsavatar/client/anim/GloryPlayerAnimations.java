@@ -1,6 +1,7 @@
 package com.fabian.kingsavatar.client.anim;
 
-import com.fabian.kingsavatar.KingsAvatarMod;
+import com.fabian.kingsavatar.client.geo.GeoAssets;
+import com.fabian.kingsavatar.item.FirearmType;
 import dev.kosmx.playerAnim.api.IPlayable;
 import dev.kosmx.playerAnim.api.layered.IActualAnimation;
 import dev.kosmx.playerAnim.api.layered.IAnimation;
@@ -26,6 +27,7 @@ import java.util.UUID;
  */
 public final class GloryPlayerAnimations {
     /** Приоритеты слоёв: чем выше, тем важнее (перебивает нижние). */
+    public static final int PRIORITY_MELEE = 19;
     public static final int PRIORITY_FIREARM = 20;
     public static final int PRIORITY_ADS = 21;
     public static final int PRIORITY_UMBRELLA = 22;
@@ -38,7 +40,7 @@ public final class GloryPlayerAnimations {
             return;
         }
         IPlayable playable = PlayerAnimationRegistry
-                .getAnimationOptional(ResourceLocation.fromNamespaceAndPath(KingsAvatarMod.MOD_ID, name))
+                .getAnimationOptional(GeoAssets.playerAnimationId(name))
                 .orElse(null);
         if (playable == null) {
             return; // ассет ещё не прислан — тихо пропускаем
@@ -53,6 +55,15 @@ public final class GloryPlayerAnimations {
         } catch (IllegalArgumentException ignored) {
             // игрок ещё не hooked PlayerAnimator'ом (ранний тик) — пропускаем
         }
+    }
+
+    /** Анимация выстрела игрока по типу ствола (пак gloryanim). */
+    public static String fireAnim(FirearmType type) {
+        return switch (type) {
+            case HAND_CANNON -> "attack_cannon";
+            case AUTOMATIC_PISTOL, REVOLVER -> "attack_pistol";
+            default -> "attack_rifle";
+        };
     }
 
     /** Снимает слой анимации (например, выход из ADS). */
