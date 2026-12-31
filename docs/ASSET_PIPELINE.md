@@ -79,6 +79,30 @@ ADS отдельной анимации в паке не имеет — зум/�
 | Щиты/blink (`frost_shield`, `arcane_blink`) | `cast_book` | `cast_book` |
 | Остальные | `cast_charge` | `cast_release` |
 
+## Надетая броня (layer-текстуры)
+
+Сеты используют собственные материалы `ModArmorMaterials` (`windward_formation`,
+`lord_grim`) с layer-текстурами `assets/kingsavatar/textures/models/armor/<set>_layer_1|2.png`
+(формат 64×32, раскладка UV ванильной брони). Текстуры сгенерированы по палитрам
+инвентарных моделей паков, чтобы надетая броня совпадала с предметами в инвентаре:
+
+| Сет | Части | Палитра из |
+|---|---|---|
+| Windward Formation | шлем `hood_of_sins`, ботинки `soulful_short_boots` | `happygear:textures/item/hood_of_sins.png`, `soulful_short_boots.png` |
+| Lord Grim | нагрудник `ghost_spirit_armor`, ботинки `folding_cloud_boots` | `happygear:textures/item/ghost_spirit_armor.png`, `folding_cloud_boots.png` |
+
+Неиспользуемые регионы (нагрудник/руки у Windward, шлем у Lord Grim, layer_2 обоих
+сетов — поножей нет) прозрачные. Раскладка: шлем (0,0)-(32,16); торс (16,16)-(40,32);
+руки (40,16)-(56,32); ботинки/ноги (0,16)-(16,32).
+
+## Трансформации geo-оружия в руке
+
+GeckoLib 4.7 применяет display-трансформации только для GUI. Чтобы оружие от третьего
+и первого лица не рисовалось «картошкой» у тела, `GloryGeoItemRenderer.renderByItem`
+сам применяет трансформации пака (thirdperson: scale 0.55, translate (0,3,1)/16;
+firstperson: rotate (0,∓90,±25), translate (1.13,3.2,1.13)/16, scale 0.68; ground/fixed/head).
+Зонт наследует это поведение через `GloryGeoUmbrellaRenderer`.
+
 ## Access widener
 
 `src/main/resources/kingsavatar.accesswidener` (named, для Loom) открывает
